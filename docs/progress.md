@@ -6,8 +6,8 @@ Last updated: 2026-12-23. Update this file at the end of each work session.
 
 | Where | What it shows |
 |---|---|
-| Live site (`main`) | New Home; the other pages still have the earlier cream and red design. No tab icon. |
-| Branch `redesign-editorial` (on GitHub) | Finished design on every page. Live once the author merges it into `main`. |
+| Live site (`main`) | Finished design on every page, since 2026-12-23 at 09:56. |
+| Branch `redesign-editorial` | Same content as the live site. |
 
 ## Done
 
@@ -21,10 +21,10 @@ Last updated: 2026-12-23. Update this file at the end of each work session.
 - [x] Faster menu clicks: pages load in advance and the fades are gone
 - [x] Deleted four unused font families, `scroll-effects.ts` and the old logo drafts
 - [x] Checks in Chrome: accessibility, layout from 320 to 1920 px, links between pages, keyboard. Lighthouse 95 or more on mobile, 100 on desktop
+- [x] Merged into `main`; all 10 live pages checked
 
 ## Next
 
-- [ ] Author opens and merges a pull request from `redesign-editorial` into `main`; the site updates about a minute later
 - [ ] Look at the site in Safari, in Firefox and on a real phone
 
 ## Decisions for the author
