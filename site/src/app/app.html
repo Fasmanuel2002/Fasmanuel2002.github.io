@@ -2,7 +2,10 @@
 
 <header class="site-header" (keydown.escape)="closeMenu(menuToggle)">
   <div class="wrap site-header__inner">
-    <a class="wordmark" routerLink="/">{{ site.person.name }}</a>
+    <a class="wordmark" routerLink="/">
+      <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false"><path d="M1 55C15 51 18 11 31 11c12 0 18 36 32 44z" /></svg>
+      {{ site.person.name }}
+    </a>
     <button
       #menuToggle
       type="button"

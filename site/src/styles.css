@@ -1,22 +1,20 @@
 /* ==========================================================================
-   Manuel Fas, portfolio. Design system, redesigned 2026-12-23.
-   The palette is Salamanca's: warm paper, near-black ink, golden sandstone and
-   one accent, almagre, the red ochre of the monograms painted on the walls of
-   its university. One 12-column grid: a 3-column rail (results, dates, section
-   titles) and 9 columns of content. Hairlines instead of boxes.
-   Self-hosted fonts: Ibarra Real Nova (display) and Schibsted Grotesk (text). Their @font-face
+   Manuel Fas, portfolio. Design system (2026-12-23, palette and logo chosen by the author).
+   Olive on warm paper. One 12-column grid: a 3-column rail (dates, section titles) and 9 columns
+   of content. Hairlines instead of boxes; projects are ruled like a results table in a paper.
+   Self-hosted fonts: Andada Pro (headings) and Alegreya Sans (text and figures). Their @font-face
    rules are in index.html, because the build leaves @font-face out of the CSS it inlines.
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  --paper: #faf8f2;
-  --ink: #141413;
-  --muted: #5c5850;
-  --rule: #ddd6c7;
-  --sand: #e9dfcb;
-  --accent: #96281b;
+  --paper: #f4f2e7;
+  --ink: #2d2c20;
+  --muted: #646150;
+  --rule: #d8d4bf;
+  --sand: #e2dfc9;
+  --accent: #58602a;
 
   /* Theme-dependent details: which icon the theme toggle shows (the moon offers the dark theme) and
      the employer logos (blended into the paper here, on a white chip in the dark theme). */
@@ -26,14 +24,14 @@
   --logo-chip: transparent;
   --logo-pad: 0;
 
-  --font-display: 'Ibarra Real Nova', 'Display Fallback', Georgia, serif;
-  --font-body: 'Schibsted Grotesk', 'Text Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Andada Pro', 'Andada Fallback', Georgia, serif;
+  --font-body: 'Alegreya Sans', 'Alegreya Fallback', system-ui, sans-serif;
 
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --gap: clamp(1.25rem, 2.4vw, 2rem);
   /* Width of the 3-column rail plus one gap: where the 9 content columns start. */
   --inset: 0rem;
-  --frame: 78rem;
+  --frame: 66rem;
   --measure: 44rem;
   --header: 4rem;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -46,7 +44,7 @@
   }
 }
 
-/* Dark theme: warm near-black with paper-coloured text and a lighter almagre. It applies when the
+/* Dark theme: olive near-black with paper-coloured text and a lighter olive. It applies when the
    system prefers dark and the reader has not picked light, or when the reader picks dark with the
    header toggle. The selectors say `html` rather than `:root` (the same element) on purpose: the
    build inlines only the CSS whose selectors match the prerendered page, testing them with
@@ -55,12 +53,12 @@
 @media (prefers-color-scheme: dark) {
   html:not([data-theme='light']) {
     color-scheme: dark;
-    --paper: #171613;
-    --ink: #f3efe5;
-    --muted: #aca598;
-    --rule: #38352d;
-    --sand: #3d382d;
-    --accent: #ec907e;
+    --paper: #1d1d16;
+    --ink: #ece9da;
+    --muted: #aba792;
+    --rule: #3b3a2d;
+    --sand: #45442f;
+    --accent: #b9c07e;
     --icon-moon: none;
     --icon-sun: block;
     --logo-blend: normal;
@@ -73,12 +71,12 @@
    data-theme='light' turns the block above off, which forces the light theme. */
 html:is([data-theme='dark']) {
   color-scheme: dark;
-  --paper: #171613;
-  --ink: #f3efe5;
-  --muted: #aca598;
-  --rule: #38352d;
-  --sand: #3d382d;
-  --accent: #ec907e;
+  --paper: #1d1d16;
+  --ink: #ece9da;
+  --muted: #aba792;
+  --rule: #3b3a2d;
+  --sand: #45442f;
+  --accent: #b9c07e;
   --icon-moon: none;
   --icon-sun: block;
   --logo-blend: normal;
@@ -111,8 +109,10 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  /* Alegreya Sans runs small and has old-style figures by default. */
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
@@ -160,6 +160,14 @@ a {
   text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   text-underline-offset: 0.22em;
+}
+
+main a {
+  color: var(--accent);
+}
+
+.results h3 a:not(:hover) {
+  text-decoration-color: transparent;
 }
 
 a:hover,
@@ -214,7 +222,6 @@ app-root > main {
 
 /* The 12-column grid. Below 64rem everything stacks in one column. */
 @media (min-width: 64rem) {
-  .row,
   .page-head,
   .section,
   .entry--dated,
@@ -267,7 +274,7 @@ app-root > main {
 .status,
 .figure__caption,
 .table-figure figcaption {
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.55;
 }
 
@@ -301,175 +308,6 @@ app-root > main {
 }
 
 /* --------------------------------------------------------------------------
-   Project rows (/projects)
-   -------------------------------------------------------------------------- */
-
-.section__title--large {
-  font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
-}
-
-.row {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding-block: 1.75rem 2rem;
-}
-
-/* The hairline above each row, and the ink line that draws over it on hover and focus. */
-.row::before,
-.row::after {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: var(--rule);
-  transform-origin: left;
-}
-
-.row::after {
-  background: var(--ink);
-  transform: scaleX(0);
-}
-
-app-project-list {
-  display: block;
-}
-
-.row__metric {
-  order: -1;
-  margin-bottom: 1rem;
-}
-
-.row__figure {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(3.75rem, 3rem + 2.6vw, 5.25rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 0.9;
-}
-
-.row__label {
-  display: block;
-  margin-top: 0.6rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.row__note {
-  display: block;
-  margin-top: 0.25rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.row__title {
-  font-size: clamp(1.6rem, 1.35rem + 1vw, 2.25rem);
-}
-
-.row__link {
-  text-decoration: none;
-}
-
-/* The title link covers the row; the row's other links sit above it. */
-.row__link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.row__link:focus-visible {
-  outline: none;
-}
-
-.row:has(.row__link:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
-.row__links,
-.row__meta a {
-  position: relative;
-  z-index: 2;
-}
-
-.row__links {
-  width: fit-content;
-}
-
-.row__summary {
-  max-width: 36rem;
-  margin-top: 0.75rem;
-}
-
-.row__meta {
-  margin-top: 1rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-.row__arrow {
-  display: none;
-}
-
-@media (min-width: 64rem) {
-  .row {
-    display: grid;
-    padding-block: 2.25rem 2.75rem;
-  }
-
-  .row__metric {
-    grid-column: 1 / 4;
-    margin-bottom: 0;
-  }
-
-  .row__body {
-    grid-column: 4 / 10;
-  }
-
-  .row__meta {
-    grid-column: 10 / -1;
-    margin: 0.5rem 2.5rem 0 0;
-  }
-
-  .row__arrow {
-    position: absolute;
-    top: 2.6rem;
-    right: 0;
-    display: block;
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.5;
-    opacity: 0;
-    transform: translateX(-0.75rem);
-  }
-}
-
-@media (hover: hover) {
-  .row:hover .row__link {
-    color: inherit;
-  }
-
-  .row:hover .row__figure {
-    color: var(--accent);
-  }
-}
-
-.row:hover::after,
-.row:focus-within::after {
-  transform: none;
-}
-
-.row:hover .row__arrow,
-.row:focus-within .row__arrow {
-  opacity: 1;
-  transform: none;
-}
-
-/* --------------------------------------------------------------------------
    Page heads
    -------------------------------------------------------------------------- */
 
@@ -478,22 +316,21 @@ app-project-list {
 }
 
 .page-title {
-  font-size: clamp(3rem, 1.8rem + 4.8vw, 5.75rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(2.5rem, 2rem + 2.4vw, 4rem);
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
 .page-title--project {
   max-width: 22em;
-  font-size: clamp(2.25rem, 1.4rem + 3.3vw, 4.25rem);
-  letter-spacing: -0.025em;
-  line-height: 1.04;
+  font-size: clamp(2rem, 1.6rem + 1.7vw, 3rem);
+  line-height: 1.12;
 }
 
 .lede {
   margin-top: 1.5rem;
-  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
-  line-height: 1.5;
+  font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.5rem);
+  line-height: 1.4;
 }
 
 .page-meta {
@@ -509,7 +346,7 @@ app-project-list {
   flex-wrap: wrap;
   gap: 0.2rem 0.6rem;
   margin-bottom: 1.5rem;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
 }
 
 .page-title--project {
@@ -554,7 +391,7 @@ app-project-list {
   }
 }
 
-/* Headline result of a project page (app-result), set larger than on the project rows */
+/* Headline result of a project page (app-result), set larger than in the results table */
 app-result {
   display: block;
   margin-top: 2.5rem;
@@ -562,11 +399,9 @@ app-result {
 
 .result__figure {
   display: block;
-  font-family: var(--font-display);
-  font-size: clamp(4.5rem, 3.5rem + 4vw, 7.5rem);
+  font-size: clamp(3.25rem, 2.8rem + 1.8vw, 4.5rem);
   font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 0.85;
+  line-height: 0.9;
 }
 
 .result__label {
@@ -578,7 +413,7 @@ app-result {
 .result__note {
   display: block;
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -592,7 +427,7 @@ app-result {
 }
 
 .section__title {
-  font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem);
+  font-size: 1.75rem;
 }
 
 .section__lede {
@@ -604,12 +439,11 @@ app-result {
   margin-top: 1rem;
 }
 
-/* On inner pages the sections follow each other more closely than on Home. */
-main > :not(app-home) > .section {
+main > * > .section {
   margin-top: clamp(3rem, 6vw, 5rem);
 }
 
-main > :not(app-home) > .page-head + .section {
+main > * > .page-head + .section {
   margin-top: 0;
 }
 
@@ -682,7 +516,7 @@ main > * > .back {
 }
 
 .entry__title {
-  font-size: clamp(1.6rem, 1.35rem + 1vw, 2.25rem);
+  font-size: clamp(1.45rem, 1.35rem + 0.4vw, 1.7rem);
 }
 
 .entry__meta,
@@ -802,8 +636,8 @@ main > * > .back {
 
 .facts--large dd {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.25rem);
-  line-height: 1.2;
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+  line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
@@ -818,60 +652,8 @@ main > * > .back {
 }
 
 /* --------------------------------------------------------------------------
-   Home. Preview for the author (2026-12-23): palette, fonts and layout below apply to Home only.
-   When approved, the tokens move to :root and the other pages follow.
+   Home
    -------------------------------------------------------------------------- */
-
-html:root:has(app-home) {
-  --paper: #f4f2e7;
-  --ink: #2d2c20;
-  --muted: #646150;
-  --rule: #d8d4bf;
-  --sand: #e2dfc9;
-  --accent: #58602a;
-  --font-display: 'Andada Pro', 'Andada Fallback', Georgia, serif;
-  --font-body: 'Alegreya Sans', 'Alegreya Fallback', system-ui, sans-serif;
-  --frame: 66rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  html:root:has(app-home):not([data-theme='light']) {
-    --paper: #1d1d16;
-    --ink: #ece9da;
-    --muted: #aba792;
-    --rule: #3b3a2d;
-    --sand: #45442f;
-    --accent: #b9c07e;
-  }
-}
-
-html:root:has(app-home):is([data-theme='dark']) {
-  --paper: #1d1d16;
-  --ink: #ece9da;
-  --muted: #aba792;
-  --rule: #3b3a2d;
-  --sand: #45442f;
-  --accent: #b9c07e;
-}
-
-/* Alegreya Sans runs small and has old-style figures by default. */
-html:has(app-home) body {
-  font-size: 1.1875rem;
-  line-height: 1.5;
-  font-variant-numeric: lining-nums;
-}
-
-html:has(app-home) :is(.site-nav__link, .site-footer) {
-  font-size: 1.0625rem;
-}
-
-app-home a {
-  color: var(--accent);
-}
-
-app-home h3 a:not(:hover) {
-  text-decoration-color: transparent;
-}
 
 /* The opening: name, one sentence, links; the portrait beside them. */
 .intro {
@@ -893,8 +675,8 @@ app-home h3 a:not(:hover) {
 }
 
 .intro__photo img {
-  width: 100%;
-  max-width: 24rem;
+  width: 10rem;
+  border-radius: 50%;
 }
 
 /* On phones the photo comes first, so the name does not repeat right under the header. */
@@ -906,8 +688,12 @@ app-home h3 a:not(:hover) {
 
 @media (min-width: 48rem) {
   .intro {
-    grid-template-columns: minmax(0, 1fr) clamp(15rem, 32%, 21rem);
-    align-items: end;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .intro__photo img {
+    width: clamp(14rem, 26vw, 18rem);
   }
 }
 
@@ -920,20 +706,20 @@ app-home h3 a:not(:hover) {
   font-size: 1.75rem;
 }
 
-/* Projects, ruled like a results table in a paper: heavy rules outside, hairlines inside. */
+/* Projects (Home and /projects), ruled like a results table in a paper: heavy rules outside, hairlines inside. */
 .results {
   padding: 0;
   border-block: 2px solid var(--ink);
   list-style: none;
 }
 
-.results > li {
+.results > * {
   display: grid;
   gap: 0.5rem 2rem;
   padding-block: 1.25rem 1.4rem;
 }
 
-.results > li + li {
+.results > * + * {
   border-top: 1px solid var(--rule);
 }
 
@@ -947,7 +733,20 @@ app-home h3 a:not(:hover) {
   margin-top: 0.3rem;
 }
 
+.results__note {
+  display: block;
+  margin-top: 0.25rem;
+  line-height: 1.4;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.results > article {
+  row-gap: 1.25rem;
+}
+
 .results__figure {
+  margin-right: 0.1em;
   font-size: 2.5rem;
   font-weight: 500;
   line-height: 0.9;
@@ -959,7 +758,7 @@ app-home h3 a:not(:hover) {
 }
 
 @media (min-width: 48rem) {
-  .results > li {
+  .results > * {
     grid-template-columns: minmax(0, 1fr) 14rem 7.5rem;
   }
 
@@ -1052,9 +851,8 @@ app-home h3 a:not(:hover) {
 }
 
 .impl__num {
-  font-family: var(--font-display);
   font-size: 2.25rem;
-  letter-spacing: -0.02em;
+  font-weight: 500;
   line-height: 1;
 }
 
@@ -1149,7 +947,7 @@ app-architecture-figure {
 
 .data-table thead th {
   border-bottom-color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.35;
   vertical-align: bottom;
 }
@@ -1161,7 +959,7 @@ app-architecture-figure {
 
 @media (max-width: 47.99rem) {
   .data-table {
-    font-size: 0.9rem;
+    font-size: 1rem;
   }
 
   .data-table th,
@@ -1170,7 +968,7 @@ app-architecture-figure {
   }
 
   .data-table thead th {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
   }
 }
 
@@ -1209,7 +1007,7 @@ app-architecture-figure {
   display: flow-root;
   max-width: var(--measure);
   margin-top: 0.4rem;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
 }
 
 .cert-actions__verify {
@@ -1263,27 +1061,8 @@ app-architecture-figure {
    Motion. Everything here is off when the reader prefers reduced motion.
    -------------------------------------------------------------------------- */
 
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  /* The only entrance on Home: the opening fades in once. */
-  .intro__text {
-    animation: page-in 0.6s var(--ease) backwards;
-  }
-
   a,
-  .row__figure,
   .figure__link {
     transition:
       color 0.2s,
@@ -1292,74 +1071,8 @@ app-architecture-figure {
       text-decoration-color 0.2s;
   }
 
-  .row::after,
-  .row__title,
-  .row__arrow {
-    transition:
-      transform 0.5s var(--ease),
-      opacity 0.3s;
-  }
-
   .disclosure summary::after {
     transition: transform 0.25s var(--ease);
-  }
-
-  /* Set by scroll-effects.ts on blocks below the fold; .is-in is added as each one scrolls in. */
-  .scroll-reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.7s ease-out,
-      transform 0.7s var(--ease);
-  }
-
-  .scroll-reveal.is-in {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* Each project row's hairline draws in from the left as the row arrives. */
-  .row.scroll-reveal::before {
-    transform: scaleX(0);
-    transition: transform 1.1s var(--ease);
-  }
-
-  .row.scroll-reveal.is-in::before {
-    transform: none;
-  }
-
-  /* Page transitions: the header holds still while the page under it cross-fades. */
-  .site-header {
-    view-transition-name: header;
-  }
-
-  ::view-transition-old(root) {
-    animation: page-out 0.16s ease-out both;
-  }
-
-  ::view-transition-new(root) {
-    animation: page-in 0.45s var(--ease) 0.1s both;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 64rem) {
-  .row:hover .row__title {
-    transform: translateX(0.6rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none;
-  }
-}
-
-@media print {
-  .scroll-reveal {
-    opacity: 1;
-    transform: none;
   }
 }
 
