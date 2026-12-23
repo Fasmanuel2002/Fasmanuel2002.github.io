@@ -1,5 +1,5 @@
 <app-project-head [project]="project">
-  <ul class="link-list reveal" style="--i: 4">
+  <ul class="link-list">
     <li><a [href]="project.repository.url">Code on GitHub</a></li>
   </ul>
 </app-project-head>
@@ -14,12 +14,12 @@
   </div>
   <div>
     <dt>Status</dt>
-    <dd>{{ project.highlight.value }}: {{ project.highlight.note }}</dd>
+    <dd>{{ project.metric.figure }} {{ project.metric.label }}</dd>
   </div>
 </dl>
 
-<section class="section">
-  <h2 class="section__title">Implementations</h2>
+<section class="section section--wide">
+  <h2 class="section__title section__title--large">Implementations</h2>
   @for (item of project.implementations; track item.number) {
     <article class="impl" [attr.aria-labelledby]="'impl-' + item.number">
       <p class="impl__head">
@@ -45,8 +45,27 @@
       @if (item.figure; as fig) {
         <app-architecture-figure [figure]="fig" />
       }
-      @if (item.dataset) {
-        <p><span class="label">Dataset</span> {{ item.dataset }}</p>
+      @if (item.architecture || item.dataset || item.training) {
+        <dl class="facts">
+          @if (item.architecture) {
+            <div>
+              <dt>Architecture</dt>
+              <dd>{{ item.architecture }}</dd>
+            </div>
+          }
+          @if (item.dataset) {
+            <div>
+              <dt>Dataset</dt>
+              <dd>{{ item.dataset }}</dd>
+            </div>
+          }
+          @if (item.training) {
+            <div>
+              <dt>Training</dt>
+              <dd>{{ item.training }}</dd>
+            </div>
+          }
+        </dl>
       }
       @if (item.results.length) {
         <div

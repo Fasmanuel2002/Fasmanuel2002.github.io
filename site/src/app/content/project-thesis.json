@@ -138,19 +138,10 @@
     "Docker",
     "uv"
   ],
-  "highlight": {
-    "value": "Best model: Cox-nnet, C-index 0.8750",
-    "note": "819 patients raw, 519 after preprocessing",
-    "parts": [
-      {
-        "text": "Best model: Cox-nnet, C-index ",
-        "figure": false
-      },
-      {
-        "text": "0.8750",
-        "figure": true
-      }
-    ]
+  "metric": {
+    "figure": "0.8750",
+    "label": "C-index, best model Cox-nnet",
+    "note": "819 patients raw, 519 after preprocessing"
   },
   "jsonLd": {
     "@context": "https://schema.org",

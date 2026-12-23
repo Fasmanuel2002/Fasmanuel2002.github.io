@@ -16,11 +16,23 @@
     })(document.documentElement);
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f2a32">
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/newsreader-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#faf8f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+  <!-- No icon until the author picks one of docs/logo-options. -->
+  <link rel="icon" href="data:,">
+  <!-- The fallbacks are system fonts scaled to the width of the web fonts (measured on the site's own
+       text), so headlines do not re-wrap when the web fonts arrive. -->
+  <style>
+    @font-face { font-family: 'Ibarra Real Nova'; src: url('/fonts/ibarra-real-nova-latin-var.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }
+    @font-face { font-family: 'Schibsted Grotesk'; src: url('/fonts/schibsted-grotesk-latin-var.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: 'Andada Pro'; src: url('/fonts/andada-pro-latin-var.woff2') format('woff2'); font-weight: 400 840; font-display: swap; }
+    @font-face { font-family: 'Alegreya Sans'; src: url('/fonts/alegreya-sans-latin-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Alegreya Sans'; src: url('/fonts/alegreya-sans-latin-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'Display Fallback'; src: local('Georgia'); size-adjust: 96%; ascent-override: 99%; descent-override: 31%; line-gap-override: 0%; }
+    @font-face { font-family: 'Text Fallback'; src: local('Arial'); size-adjust: 103.7%; ascent-override: 94.5%; descent-override: 25%; line-gap-override: 0%; }
+    @font-face { font-family: 'Andada Fallback'; src: local('Georgia'); size-adjust: 104.1%; ascent-override: 90.3%; descent-override: 23.1%; line-gap-override: 0%; }
+    @font-face { font-family: 'Alegreya Fallback'; src: local('Arial'); size-adjust: 85.1%; ascent-override: 105.7%; descent-override: 35.2%; line-gap-override: 0%; }
+  </style>
 </head>
 <body>
   <app-root></app-root>

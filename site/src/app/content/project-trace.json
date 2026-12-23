@@ -165,27 +165,10 @@
     "TensorBoard",
     "Docker"
   ],
-  "highlight": {
-    "value": "0.787 AUROC · 0.696 AUPRC",
-    "note": "TRACE (multi-task), average over the ATC, SAT and MAP tasks on the OTTO dataset",
-    "parts": [
-      {
-        "text": "0.787",
-        "figure": true
-      },
-      {
-        "text": " AUROC · ",
-        "figure": false
-      },
-      {
-        "text": "0.696",
-        "figure": true
-      },
-      {
-        "text": " AUPRC",
-        "figure": false
-      }
-    ]
+  "metric": {
+    "figure": "0.787",
+    "label": "AUROC, with 0.696 AUPRC",
+    "note": "TRACE (multi-task), average over the ATC, SAT and MAP tasks on the OTTO dataset"
   },
   "jsonLd": {
     "@context": "https://schema.org",

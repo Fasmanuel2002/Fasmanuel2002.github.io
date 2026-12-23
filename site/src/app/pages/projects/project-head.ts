@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ArchitectureFigure, FigureData } from '../../architecture-figure';
-import { Highlight, Result } from '../../result';
+import { Metric, Result } from '../../result';
 
 export interface ProjectHeadData {
   title: string;
@@ -9,7 +9,7 @@ export interface ProjectHeadData {
   role: string;
   date?: string | null;
   dateDisplay?: string | null;
-  highlight: Highlight;
+  metric: Metric;
 }
 
 /**
@@ -32,15 +32,15 @@ export interface ProjectHeadData {
           </li>
         </ol>
       </nav>
-      <p class="page-meta reveal" style="--i: 0">
+      <p class="page-meta">
         @if (project().dateDisplay) {
           <time [attr.datetime]="project().date">{{ project().dateDisplay }}</time>&ngsp;
         }
         <span>Role: {{ project().role }}</span>
       </p>
-      <h1 class="page-title page-title--project reveal" style="--i: 1">{{ project().title }}</h1>
-      <p class="lede reveal" style="--i: 2">{{ project().summary }}</p>
-      <app-result class="reveal" style="--i: 3" [highlight]="project().highlight" />
+      <h1 class="page-title page-title--project">{{ project().title }}</h1>
+      <p class="lede">{{ project().summary }}</p>
+      <app-result [metric]="project().metric" />
       <ng-content />
       @if (figure(); as fig) {
         <app-architecture-figure [figure]="fig" [priority]="true" />

@@ -8,8 +8,8 @@
   "pages": {
     "home": {
       "path": "/",
-      "title": "Manuel Fas — Machine learning researcher and engineer",
-      "description": "Manuel Fas, machine learning researcher and engineer in Salamanca, Spain, specialising in Transformer architectures, NLP and large language models.",
+      "title": "Manuel Fas — Junior Machine Learning Researcher",
+      "description": "Manuel Fas is a junior machine learning researcher at BISITE, University of Salamanca. Projects, experience, certifications and contact.",
       "url": "https://fasmanuel2002.github.io/"
     },
     "experience": {
@@ -69,7 +69,7 @@
       "slug": "paper-reimplementations",
       "path": "/projects/paper-reimplementations",
       "title": "Paper-Reimplementations — Manuel Fas",
-      "description": "PyTorch reimplementations of six machine learning papers (5 completed, 1 planned/in progress), from Seq2Seq and Transformers to ViT and FT-Transformer.",
+      "description": "PyTorch reimplementations of six machine learning papers (6 completed), from Seq2Seq to ViT, FT-Transformer and Switch Transformers.",
       "url": "https://fasmanuel2002.github.io/projects/paper-reimplementations/"
     }
   },
@@ -91,8 +91,8 @@
     "photo": {
       "src": "/images/linkedin_alejada_natural.jpg",
       "webp": "/images/linkedin_alejada_natural.webp",
-      "width": 400,
-      "height": 400,
+      "width": 800,
+      "height": 800,
       "alt": "Portrait of Manuel Fas"
     }
   },

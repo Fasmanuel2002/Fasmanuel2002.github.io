@@ -1,30 +1,29 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-export interface Highlight {
-  value: string;
-  note: string;
-  /** `value` split for display: figures large, the words between them small. */
-  parts: { text: string; figure: boolean }[];
+export interface Metric {
+  figure: string;
+  label: string;
+  note: string | null;
 }
 
 /**
- * A project's headline result: the figures as the visual anchor, the explanatory note below.
- * The visually hidden ". " keeps value and note apart in text read without CSS (S24).
+ * A project's headline result: the figure as the visual anchor, then what it measures.
+ * The visually hidden ". " keeps label and note apart in text read without CSS (S24).
  */
 @Component({
   selector: 'app-result',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p class="result">
-      <span class="result__value"
-        >@for (part of highlight().parts; track $index) {@if (part.figure) {<span class="result__figure">{{
-          part.text
-        }}</span>} @else {{{ part.text }}}}</span
-      ><span class="visually-hidden">. </span
-      ><span class="result__note">{{ highlight().note }}</span>
+    <p>
+      <span class="result__figure">{{ metric().figure }}</span>&ngsp;<span class="result__label">{{
+        metric().label
+      }}</span>
+      @if (metric().note; as note) {
+        <span class="visually-hidden">. </span><span class="result__note">{{ note }}</span>
+      }
     </p>
   `,
 })
 export class Result {
-  readonly highlight = input.required<Highlight>();
+  readonly metric = input.required<Metric>();
 }

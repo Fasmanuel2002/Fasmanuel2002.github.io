@@ -1,323 +1,79 @@
 {
-  "heroLede": "Specialising in Transformer architectures, NLP and large language models. Reimplements state-of-the-art papers as reproducible PyTorch code, with research experience across three labs in Spain and Switzerland.",
-  "stats": [
+  "intro": "I’m a junior machine learning researcher at BISITE, University of Salamanca.",
+  "projects": [
     {
-      "value": 4,
-      "label": "Roles",
-      "path": "/experience"
-    },
-    {
-      "value": 4,
-      "label": "Projects",
-      "path": "/projects"
-    },
-    {
-      "value": 5,
-      "label": "Completed implementations",
-      "path": "/projects/paper-reimplementations"
-    },
-    {
-      "value": 12,
-      "label": "Certifications",
-      "path": "/certifications"
-    }
-  ],
-  "ledes": {
-    "featured": "Four projects with public code: Twins for Change, a Yorùbá–English RAG tutor that won first place in the ProFuturo challenges at Hack4Edu 2026, a PyTorch reimplementation of the TRACE clickstream model, a bachelor's thesis on survival modelling with TCGA breast cancer RNA-seq data, and a repository of PyTorch paper reimplementations.",
-    "activity": "One award, two roles, two research documents, one completed degree and two certifications between January 2026 and Oct 2026, newest first.",
-    "about": "Who Manuel Fas is and what he does, in his own words."
-  },
-  "currentRole": {
-    "id": "exp-bisite",
-    "title": "Junior Machine Learning Researcher",
-    "organization": "BISITE Research Group (University of Salamanca)",
-    "organizationUrl": "https://bisite.usal.es",
-    "datesDisplay": "Sep 2026 – Present"
-  },
-  "openTo": "Open to international roles and relocation",
-  "education": {
-    "id": "edu-upsa",
-    "degreeType": "Dual B.S.",
-    "program": "Business Administration for Tech Companies and Computer Science",
-    "institution": "Pontifical University of Salamanca (UPSA)",
-    "datesDisplay": "Sep 2022 – May 2027 (expected)"
-  },
-  "interests": [
-    "Deep learning",
-    "Computer vision",
-    "Natural-language processing",
-    "Large language models (LLMs)"
-  ],
-  "about": [
-    {
-      "heading": "Who I am",
-      "text": "I’m Manuel Fas Ruiz, a machine learning engineer and researcher based in Salamanca, Spain. Originally from Guatemala, I moved to Spain to continue my studies and build my career in technology. I’m curious by nature and enjoy exploring how things work, especially when mathematics, research, and software engineering come together to solve real problems."
-    },
-    {
-      "heading": "What I do",
-      "text": "I currently work with the BISITE Research Group at the University of Salamanca, contributing to machine-learning and AI research activities."
-    }
-  ],
-  "projectCards": [
-    {
-      "id": "hack4edu-twins-for-change",
-      "slug": "hack4edu-twins-for-change",
-      "path": "/projects/hack4edu-twins-for-change",
-      "rank": 1,
       "title": "Twins for Change",
-      "summary": "Offline-first AI tutor for bilingual Yorùbá–English classrooms that grounds Gemma 3 answers in a 15,791-row corpus with hybrid retrieval-augmented generation.",
-      "role": "Developer, Twins for Change team",
-      "context": {
-        "label": "Hackathon",
-        "organization": "Hack4Edu 2026",
-        "url": null
-      },
-      "dateDisplay": "Oct 2026",
+      "path": "/projects/hack4edu-twins-for-change",
+      "text": "An offline AI tutor for bilingual Yorùbá–English classrooms, made at Hack4Edu 2026.",
+      "figure": "1st",
+      "label": "place in the ProFuturo challenges",
       "date": "2026-10",
-      "highlight": {
-        "value": "1st place in the ProFuturo challenges",
-        "note": "Hack4Edu 2026",
-        "parts": [
-          {
-            "text": "1st",
-            "figure": true
-          },
-          {
-            "text": " place in the ProFuturo challenges",
-            "figure": false
-          }
-        ]
-      },
-      "technologies": [
-        "Python",
-        "TypeScript",
-        "FastAPI",
-        "Angular",
-        "Ollama"
-      ],
-      "repository": {
-        "url": "https://github.com/Fasmanuel2002/Hack4Edu_2026",
-        "name": "Hack4Edu_2026"
-      },
-      "pdf": null
+      "dateDisplay": "Oct 2026"
     },
     {
-      "id": "trace-reimplementation",
-      "slug": "trace-reimplementation",
-      "path": "/projects/trace-reimplementation",
-      "rank": 2,
       "title": "Reimplementation of clickstream event sequence analysis model TRACE",
-      "summary": "Transformer-based user representation learned from attributed clickstream event sequences.",
-      "role": "Author",
-      "context": {
-        "label": "Machine Learning Research Assistant",
-        "organization": "Applied Artificial Intelligence (AAI) Lab, HSLU",
-        "url": "https://www.hslu.ch/en/"
-      },
-      "dateDisplay": "January 2026",
+      "path": "/projects/trace-reimplementation",
+      "text": "A Transformer that learns user representations from clickstream data. Research project at HSLU, Lucerne.",
+      "figure": "0.787",
+      "label": "AUROC, with 0.696 AUPRC",
       "date": "2026-01",
-      "highlight": {
-        "value": "0.787 AUROC · 0.696 AUPRC",
-        "note": "TRACE (multi-task), average over the ATC, SAT and MAP tasks on the OTTO dataset",
-        "parts": [
-          {
-            "text": "0.787",
-            "figure": true
-          },
-          {
-            "text": " AUROC · ",
-            "figure": false
-          },
-          {
-            "text": "0.696",
-            "figure": true
-          },
-          {
-            "text": " AUPRC",
-            "figure": false
-          }
-        ]
-      },
-      "technologies": [
-        "Python",
-        "PyTorch",
-        "NumPy",
-        "pandas",
-        "scikit-learn"
-      ],
-      "repository": {
-        "url": "https://github.com/Fasmanuel2002/AAI_HSLU_TRACE",
-        "name": "AAI_HSLU_TRACE"
-      },
-      "pdf": {
-        "href": "/papers/TRACEPAPER_Report.pdf",
-        "pages": 36,
-        "documentType": "Research project report"
-      }
+      "dateDisplay": "January 2026"
     },
     {
-      "id": "upsa-thesis-cancer-survival",
-      "slug": "upsa-thesis-cancer-survival",
-      "path": "/projects/upsa-thesis-cancer-survival",
-      "rank": 3,
       "title": "Application of AI and Deep Learning to Genomic and Transcriptomic Data Analysis in Cancer",
-      "summary": "Application of AI and deep learning methods to genomic and transcriptomic data analysis in cancer.",
-      "role": "Author",
-      "context": {
-        "label": "Bachelor's Thesis",
-        "organization": "Pontifical University of Salamanca (UPSA)",
-        "url": null
-      },
-      "dateDisplay": "July 2026",
+      "path": "/projects/upsa-thesis-cancer-survival",
+      "text": "Classical and deep survival models on breast cancer RNA-seq data. Bachelor's Thesis.",
+      "figure": "0.8750",
+      "label": "C-index, best model Cox-nnet",
       "date": "2026-07",
-      "highlight": {
-        "value": "Best model: Cox-nnet, C-index 0.8750",
-        "note": "819 patients raw, 519 after preprocessing",
-        "parts": [
-          {
-            "text": "Best model: Cox-nnet, C-index ",
-            "figure": false
-          },
-          {
-            "text": "0.8750",
-            "figure": true
-          }
-        ]
-      },
-      "technologies": [
-        "Python",
-        "pandas",
-        "NumPy",
-        "InMoose (limma)",
-        "scikit-learn"
-      ],
-      "repository": {
-        "url": "https://github.com/Fasmanuel2002/UPSA_Thesis_Research",
-        "name": "UPSA_Thesis_Research"
-      },
-      "pdf": {
-        "href": "/papers/TFG_ManuelFasRuiz.pdf",
-        "pages": 39,
-        "documentType": "Bachelor's Thesis"
-      }
+      "dateDisplay": "July 2026"
     },
     {
-      "id": "paper-reimplementations",
-      "slug": "paper-reimplementations",
-      "path": "/projects/paper-reimplementations",
-      "rank": 4,
       "title": "Paper-Reimplementations",
-      "summary": "PyTorch reimplementations of baseline and state-of-the-art machine learning and AI models.",
-      "role": "Author",
-      "context": null,
-      "dateDisplay": null,
+      "path": "/projects/paper-reimplementations",
+      "text": "I learn by implementing the papers I read, in PyTorch: from Seq2Seq to Switch Transformers.",
+      "figure": "6",
+      "label": "papers completed",
       "date": null,
-      "highlight": {
-        "value": "6 papers listed",
-        "note": "5 completed, 1 planned/in progress",
-        "parts": [
-          {
-            "text": "6",
-            "figure": true
-          },
-          {
-            "text": " papers listed",
-            "figure": false
-          }
-        ]
-      },
-      "technologies": [
-        "Python",
-        "PyTorch",
-        "Jupyter"
-      ],
-      "repository": {
-        "url": "https://github.com/Fasmanuel2002/Paper-Reimplementations",
-        "name": "Paper-Reimplementations"
-      },
-      "pdf": null
+      "dateDisplay": null
     }
   ],
-  "timeline": [
+  "about": "Originally from Guatemala, I moved to Spain to continue my studies and build my career in technology. I’m curious by nature and enjoy exploring how things work, especially when mathematics, research, and software engineering come together to solve real problems. I’m open to international roles and relocation.",
+  "background": [
     {
-      "detailUrl": null,
-      "date": "2026-10",
-      "display": "Oct 2026",
-      "kind": "Award",
-      "title": "First place in the ProFuturo challenges, Hack4Edu 2026",
-      "detail": "Twins for Change",
-      "route": "/projects/hack4edu-twins-for-change",
-      "fragment": null
-    },
-    {
-      "detailUrl": "https://bisite.usal.es",
-      "date": "2026-09",
-      "display": "Sep 2026",
-      "kind": "Role",
+      "dates": "Sep 2026 – Present",
       "title": "Junior Machine Learning Researcher",
-      "detail": "BISITE Research Group (University of Salamanca)",
+      "organization": "BISITE Research Group (University of Salamanca)",
       "route": "/experience",
       "fragment": "exp-bisite"
     },
     {
-      "detailUrl": null,
-      "date": "2026-08",
-      "display": "Aug 2026",
-      "kind": "Certificate",
-      "title": "Generative AI with Large Language Models",
-      "detail": "DeepLearning.AI and Amazon Web Services",
-      "route": "/certifications",
-      "fragment": "cert-genai-llm"
-    },
-    {
-      "detailUrl": null,
-      "date": "2026-07",
-      "display": "July 2026",
-      "kind": "Bachelor's Thesis",
-      "title": "Application of AI and Deep Learning to Genomic and Transcriptomic Data Analysis in Cancer",
-      "detail": "Pontifical University of Salamanca (UPSA)",
-      "route": "/projects/upsa-thesis-cancer-survival",
-      "fragment": null
-    },
-    {
-      "detailUrl": null,
-      "date": "2026-05",
-      "display": "May 2026",
-      "kind": "Degree completed",
-      "title": "B.S. Business Administration for Tech Companies",
-      "detail": "Pontifical University of Salamanca (UPSA)",
-      "route": "/education",
-      "fragment": "edu-upsa"
-    },
-    {
-      "detailUrl": "https://air-institute.com/en",
-      "date": "2026-04",
-      "display": "Apr 2026",
-      "kind": "Role",
+      "dates": "Apr 2026 – Jun 2026",
       "title": "Machine Learning Research Intern",
-      "detail": "AIR Institute",
+      "organization": "AIR Institute",
       "route": "/experience",
       "fragment": "exp-air-institute"
     },
     {
-      "detailUrl": null,
-      "date": "2026-02",
-      "display": "Feb 2026",
-      "kind": "Specialization",
-      "title": "Deep Learning Specialization",
-      "detail": "DeepLearning.AI",
-      "route": "/certifications",
-      "fragment": "spec-deep-learning"
+      "dates": "Oct 2025 – Jan 2026",
+      "title": "Machine Learning Research Assistant",
+      "organization": "Applied Artificial Intelligence (AAI) Lab, HSLU",
+      "route": "/experience",
+      "fragment": "exp-hslu-aai-lab"
     },
     {
-      "detailUrl": null,
-      "date": "2026-01",
-      "display": "January 2026",
-      "kind": "Research project report",
-      "title": "Reimplementation of clickstream event sequence analysis model TRACE",
-      "detail": "HSLU",
-      "route": "/projects/trace-reimplementation",
-      "fragment": null
+      "dates": "Jul 2025 – Sep 2025",
+      "title": "Machine Learning & Backend Engineer",
+      "organization": "Wembley Studios",
+      "route": "/experience",
+      "fragment": "exp-wembley-studios"
+    },
+    {
+      "dates": "Sep 2022 – May 2027 (expected)",
+      "title": "Dual B.S., Business Administration for Tech Companies and Computer Science",
+      "organization": "Pontifical University of Salamanca (UPSA)",
+      "route": "/education",
+      "fragment": "edu-upsa"
     }
   ],
   "jsonLd": {

@@ -7,6 +7,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -42,13 +43,16 @@ export class App {
 
   private readonly document = inject(DOCUMENT);
 
-  protected readonly scroll = inject(ScrollEffects);
+  private readonly scroll = inject(ScrollEffects);
 
   /** True when the dark theme is in effect: the saved choice, otherwise the system setting. */
   protected readonly darkTheme = signal(false);
 
   constructor() {
+    // Router anchor scrolling ignores CSS scroll-padding, so keep targets clear of the sticky header here.
+    const viewport = inject(ViewportScroller);
     afterNextRender(() => {
+      viewport.setOffset(() => [0, (this.document.querySelector('header')?.offsetHeight ?? 0) + 24]);
       this.scroll.start();
       this.followTheme();
     });
@@ -76,12 +80,6 @@ export class App {
     } catch {
       // Storage can be unavailable (private browsing, blocked storage); the theme then lasts until reload.
     }
-  }
-
-  /** Back to the top of the page, with focus on <main> for keyboard and screen reader users. */
-  protected toTop(): void {
-    this.document.defaultView?.scrollTo({ top: 0 });
-    this.document.getElementById('main')?.focus({ preventScroll: true });
   }
 
   /** Mobile menu state. Below 48rem the nav collapses behind a toggle (only when JavaScript runs). */
