@@ -1,7 +1,21 @@
-<header class="page-head home-hero">
-  <h1 class="page-title page-title--name reveal" style="--i: 0">{{ site.person.name }}</h1>
-  <!-- Above the fold at every width: not lazy-loaded and not animated. -->
-  <picture class="home-hero__photo">
+<header class="intro">
+  <div class="intro__text">
+    <h1 class="intro__name">{{ site.person.name }}</h1>
+    <p class="intro__line">{{ page.intro }}</p>
+    <ul class="link-list">
+      <li>
+        <a [href]="site.links.cv.href" [attr.download]="site.links.cv.filename" type="application/pdf"
+          >{{ site.links.cv.text }}<span class="visually-hidden"> ({{ site.links.cv.format }})</span></a
+        >
+      </li>
+      <li><a [href]="site.links.email.url">Email</a></li>
+      @for (link of site.links.social; track link.url) {
+        <li><a [href]="link.url">{{ link.label }}</a></li>
+      }
+    </ul>
+  </div>
+  <!-- Above the fold at every width: not lazy-loaded. -->
+  <picture class="intro__photo">
     <source [attr.srcset]="site.person.photo.webp" type="image/webp" />
     <img
       [src]="site.person.photo.src"
@@ -13,133 +27,43 @@
       decoding="async"
     />
   </picture>
-  <p class="lede reveal" style="--i: 1">{{ page.heroLede }}</p>
-  <ul class="link-list reveal" style="--i: 2">
-    <li>
-      <a class="primary-link" routerLink="/projects"
-        >View projects<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false">
-          <path d="M4 12h15M13 6l6 6-6 6" /></svg
-      ></a>
-    </li>
-    <li>
-      <a class="with-icon" [href]="site.links.cv.href" [attr.download]="site.links.cv.filename" type="application/pdf"
-        ><app-contact-icon [label]="site.links.cv.name" /><span
-          >{{ site.links.cv.text }}<span class="visually-hidden"> ({{ site.links.cv.format }})</span></span
-        ></a
-      >
-    </li>
-    <li>
-      <a class="with-icon" [href]="site.links.email.url"
-        ><app-contact-icon label="Email" /><span>Email</span></a
-      >
-    </li>
-    @for (link of site.links.social; track link.url) {
-      <li>
-        <a class="with-icon" [href]="link.url"
-          ><app-contact-icon [label]="link.label" /><span>{{ link.label }}</span></a
-        >
-      </li>
-    }
-  </ul>
 </header>
 
-<!-- Compact strip of key facts directly under the hero -->
-<aside class="glance" aria-labelledby="glance-title">
-  <h2 id="glance-title" class="glance__title">At a glance</h2>
-  <ul class="stats">
-    @for (stat of page.stats; track stat.label) {
+<section class="home-section" aria-labelledby="projects-title">
+  <h2 id="projects-title">Projects</h2>
+  <ul class="results">
+    @for (project of page.projects; track project.path) {
       <li>
-        <a [routerLink]="stat.path">
-          <span class="stats__num" [attr.data-count]="stat.value">{{ stat.value }}</span
-          >&ngsp;<span class="stats__label">{{ stat.label }}</span>
-        </a>
+        <div>
+          <h3>
+            <a [routerLink]="project.path">{{ project.title }}</a>
+          </h3>
+          <p>{{ project.text }}</p>
+        </div>
+        <p class="results__result">
+          <span class="results__figure">{{ project.figure }}</span
+          >&ngsp;<span>{{ project.label }}</span>
+        </p>
+        @if (project.dateDisplay) {
+          <time [attr.datetime]="project.date">{{ project.dateDisplay }}</time>
+        }
       </li>
     }
   </ul>
-  <dl class="glance__list">
-    <div>
-      <dt>Current role</dt>
-      <dd>
-        <a routerLink="/experience" [fragment]="page.currentRole.id">{{ page.currentRole.title }}</a>
-        <span class="visually-hidden">, </span>
-        <span class="sub">
-          @if (page.currentRole.organizationUrl) {
-            <a [href]="page.currentRole.organizationUrl">{{ page.currentRole.organization }}</a>
-          } @else {
-            {{ page.currentRole.organization }}
-          }
-        </span>
-        <span class="visually-hidden">, </span>
-        <span class="sub">{{ page.currentRole.datesDisplay }}</span>
-      </dd>
-    </div>
-    <div>
-      <dt>Based in</dt>
-      <dd>
-        {{ site.person.location }}
-        <span class="sub">{{ page.openTo }}</span>
-      </dd>
-    </div>
-    <div>
-      <dt>Education</dt>
-      <dd>
-        <a routerLink="/education" [fragment]="page.education.id"
-          >{{ page.education.degreeType }}, {{ page.education.program }}</a
+</section>
+
+<section class="home-section home-section--about" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+  <p class="home-about">{{ page.about }}</p>
+  <ul class="background">
+    @for (item of page.background; track item.fragment) {
+      <li>
+        <span class="background__dates">{{ item.dates }}</span>
+        <span
+          ><a [routerLink]="item.route" [fragment]="item.fragment">{{ item.title }}</a
+          ><span class="visually-hidden">, </span><span class="sub">{{ item.organization }}</span></span
         >
-        <span class="visually-hidden">, </span>
-        <span class="sub">{{ page.education.institution }}</span>
-        <span class="visually-hidden">, </span>
-        <span class="sub">{{ page.education.datesDisplay }}</span>
-      </dd>
-    </div>
-    <div>
-      <dt>Languages</dt>
-      <dd>{{ languages }}</dd>
-    </div>
-    <div>
-      <dt>Interests</dt>
-      <dd>{{ page.interests.join(', ') }}</dd>
-    </div>
-  </dl>
-</aside>
-
-<!-- About and Recent activity side by side from 64rem; stacked (About first) below. -->
-<div class="home-columns">
-  <section class="section" aria-labelledby="about-title">
-    <h2 id="about-title" class="section__title">About</h2>
-    <p class="section__lede">{{ page.ledes.about }}</p>
-    <div class="about">
-      @for (block of page.about; track block.heading) {
-        <h3>{{ block.heading }}</h3>
-        <p>{{ block.text }}</p>
-      }
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="activity-title">
-    <h2 id="activity-title" class="section__title">Recent activity</h2>
-    <p class="section__lede">{{ page.ledes.activity }}</p>
-
-    <ol class="news">
-      @for (item of page.timeline; track $index) {
-        <li>
-          <time [attr.datetime]="item.date">{{ item.display }}</time>
-          <div>
-            <p class="news__title">
-              <a [routerLink]="item.route" [fragment]="item.fragment ?? undefined">{{ item.title }}</a>
-            </p>
-            <p class="news__detail">
-              <span class="kind">{{ item.kind }}</span>
-              <span class="visually-hidden">: </span>
-              @if (item.detailUrl) {
-                <a [href]="item.detailUrl">{{ item.detail }}</a>
-              } @else {
-                {{ item.detail }}
-              }
-            </p>
-          </div>
-        </li>
-      }
-    </ol>
-  </section>
-</div>
+      </li>
+    }
+  </ul>
+</section>

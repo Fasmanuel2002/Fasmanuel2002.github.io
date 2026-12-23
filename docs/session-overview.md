@@ -1,4 +1,4 @@
-# Session overview: where we are (updated 2026-10-22)
+# Session overview: where we are (updated 2026-12-23)
 
 Read this first when you continue. `CLAUDE.md` is still the project authority; `docs/build-summary.md` has the full build details.
 
@@ -63,7 +63,12 @@ Read this first when you continue. `CLAUDE.md` is still the project authority; `
 - New project page for Twins for Change (Hack4Edu 2026, first place in the ProFuturo challenges, author statement), listed first.
 - Details are in `docs/build-summary.md`, "Update 2026-11-16". Open: NR-26 (award wording, dates, role). Not committed.
 
+## Done on 2026-12-23
+- Full redesign on branch `redesign-editorial`, and #06 Switch Transformers completed (6 of 6 papers). Details, checks and open questions: `docs/build-summary.md`, "Redesign (2026-12-23)".
+- Committed and pushed to `redesign-editorial`. Not merged into `main`, so not deployed.
+
 ## Next session: start here
+0. Home is in its second round. The author must choose a palette (`docs/home-options/`) and a logo (`docs/logo-options/`). Then: apply the new design and calmer copy to the other pages, add the icon files, redo the share card, restore font preloads. Commit, merge and deploy only with approval.
 1. Check the 4 LinkedIn links and the cBioPortal link by hand in a browser (automated checks are blocked).
 2. Decide the low items in `docs/build-summary.md`, "Remaining issues for the author".
 

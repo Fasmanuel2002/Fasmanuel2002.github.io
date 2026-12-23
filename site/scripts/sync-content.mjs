@@ -304,24 +304,6 @@ function pngSize(file) {
   return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
 }
 
-/**
- * The headline result split for display: the figures (in order) are set large, the words around
- * them small. Joined, the parts are exactly `value`, so the wording never differs from the text.
- */
-function highlightOut(value, note, figures) {
-  const parts = [];
-  let rest = value;
-  for (const figure of figures) {
-    const at = rest.indexOf(figure);
-    expect(at >= 0, `result "${value}" does not contain "${figure}"`);
-    if (at > 0) parts.push({ text: rest.slice(0, at), figure: false });
-    parts.push({ text: figure, figure: true });
-    rest = rest.slice(at + figure.length);
-  }
-  if (rest) parts.push({ text: rest, figure: false });
-  expect(parts.map((part) => part.text).join('') === value, `result parts must join to "${value}"`);
-  return { value, note, parts };
-}
 const figureOut = (figure) => {
   if (!figure) return null;
   const name = figure.file.split('/').pop().replace(/\.png$/i, '');
@@ -395,11 +377,13 @@ const trace = {
   abstract: traceReport.abstract,
   figure: figureOut(traceSource.architecture_figure),
   technologies: traceSource.technologies.items,
-  highlight: highlightOut(
-    `${traceMain.auroc} AUROC · ${traceMain.auprc} AUPRC`,
-    `${traceMain.model}, ${lowerFirst(traceResultsScope)}`,
-    [String(traceMain.auroc), String(traceMain.auprc)],
-  ),
+  // `metric`: the headline result on every project page and row. One figure set large, a label that
+  // reads on from it, and an optional note.
+  metric: {
+    figure: String(traceMain.auroc),
+    label: `AUROC, with ${traceMain.auprc} AUPRC`,
+    note: `${traceMain.model}, ${lowerFirst(traceResultsScope)}`,
+  },
 };
 
 // Thesis: per-model results from thesis Table 2, best first (author decision NR-02, 2026-10-22).
@@ -471,12 +455,11 @@ const thesis = {
   },
   keywords: thesisPaper.keywords,
   technologies: thesisSource.technologies.items,
-  // The best model and its C-index as data.json words them; only the numeral is set large.
-  highlight: highlightOut(
-    `Best model: ${thesisSource.results.best_model}, C-index ${thesisSource.results.best_model_c_index_display}`,
-    thesisSource.data.patients_display,
-    [thesisCIndex],
-  ),
+  metric: {
+    figure: thesisCIndex,
+    label: `C-index, best model ${thesisSource.results.best_model}`,
+    note: thesisSource.data.patients_display,
+  },
 };
 
 // Paper-Reimplementations
@@ -503,6 +486,8 @@ const implementations = reimplSource.implementations
       folderUrl: item.folder_url ?? null,
       papers: item.original_papers.map(paperRef),
       implementation: item.implementation ?? null,
+      architecture: item.architecture ?? null,
+      training: item.training ?? null,
       // For planned entries without code, the factual part of the data collector's display note.
       note: item.implementation ? null : sentences(item.display_note).at(-1),
       dataset: item.dataset ?? null,
@@ -523,6 +508,14 @@ const implementations = reimplSource.implementations
     };
   });
 const countStatus = (status) => implementations.filter((item) => item.status === status).length;
+const statusCounts = [
+  [countStatus('Completed'), 'completed'],
+  [countStatus('In progress'), 'in progress'],
+  [countStatus('Planned/in progress'), 'planned/in progress'],
+]
+  .filter(([count]) => count > 0)
+  .map(([count, label]) => `${count} ${label}`)
+  .join(', ');
 
 const reimplementations = {
   id: reimplSource.id,
@@ -536,18 +529,11 @@ const reimplementations = {
   repository: repositoryOut(reimplSource.repository),
   implementations,
   technologies: reimplSource.technologies.items,
-  highlight: highlightOut(
-    `${implementations.length} papers listed`,
-    [
-      [countStatus('Completed'), 'completed'],
-      [countStatus('In progress'), 'in progress'],
-      [countStatus('Planned/in progress'), 'planned/in progress'],
-    ]
-      .filter(([count]) => count > 0)
-      .map(([count, label]) => `${count} ${label}`)
-      .join(', '),
-    [String(implementations.length)],
-  ),
+  metric: {
+    figure: String(implementations.length),
+    label: `papers listed, ${statusCounts}`,
+    note: null,
+  },
 };
 
 // Hack4Edu 2026: Twins for Change (award is author-provided, NR-26)
@@ -582,10 +568,15 @@ const hackathon = {
     rows: hackRows.map((row) => ({ subject: row.subject, source: row.source, rows: formatInt(row.rows) })),
   },
   technologies: hackSource.technologies.items,
-  highlight: highlightOut(hackSource.award.text.replace(/^First place\b/, '1st place'), hackSource.award.event, ['1st']),
+  metric: {
+    figure: '1st',
+    label: hackSource.award.text.replace(/^First /, ''),
+    note: hackSource.award.event,
+  },
 };
-expect(hackSource.award.text.startsWith('First place '), 'Hack4Edu highlight assumes a first-place award');
+expect(hackSource.award.text.startsWith('First place '), 'the Hack4Edu metric assumes a first-place award');
 
+// Project rows (Home and /projects)
 const projectCards = [hackathon, trace, thesis, reimplementations].map((project) => ({
   id: project.id,
   slug: project.slug,
@@ -604,7 +595,7 @@ const projectCards = [hackathon, trace, thesis, reimplementations].map((project)
           : null,
   dateDisplay: project.dateDisplay ?? null,
   date: project.date ?? null,
-  highlight: project.highlight,
+  metric: project.metric,
   technologies: project.technologies.slice(0, 5),
   repository: { url: project.repository.url, name: project.repository.name },
   pdf: project.pdf ?? null,
@@ -703,102 +694,18 @@ expect(
 );
 
 // ---------------------------------------------------------------------------------------------
-// Recent activity timeline (newest first)
-
-const paperProjectPath = (paperId) => {
-  const project = featured.find((item) => item.paper_id === paperId);
-  expect(project, `no project for paper ${paperId}`);
-  return projectPath(project);
-};
-const timelineAll = [
-  // Hack4Edu award (author statement 2026-11-16; date is the repository creation month, NR-26)
-  {
-    date: hackathon.date,
-    display: hackathon.dateDisplay,
-    kind: 'Award',
-    group: 'award',
-    title: `${hackathon.award.text}, ${hackathon.award.event}`,
-    detail: hackathon.title,
-    route: hackathon.path,
-    fragment: null,
-  },
-  ...experience.map((role) => ({
-    date: role.start,
-    display: rangeStart(role.dates_display),
-    kind: 'Role',
-    group: 'role',
-    title: role.title,
-    detail: role.organization,
-    detailUrl: role.organization_url ?? null,
-    route: '/experience',
-    fragment: role.id,
-  })),
-  ...data.papers.map((paper) => ({
-    date: paper.date,
-    display: paper.date_display,
-    kind: paper.document_type,
-    group: 'document',
-    title: paper.title,
-    detail: paper.institution,
-    route: paperProjectPath(paper.id),
-    fragment: null,
-  })),
-  ...specializations.map((spec) => ({
-    date: spec.date,
-    display: spec.date_display,
-    kind: 'Specialization',
-    group: 'certification',
-    title: spec.title,
-    detail: spec.issuer,
-    route: '/certifications',
-    fragment: spec.id,
-  })),
-  ...standalone.map((cert) => ({
-    date: cert.date,
-    display: cert.date_display,
-    kind: 'Certificate',
-    group: 'certification',
-    title: cert.title,
-    detail: cert.issuer,
-    route: '/certifications',
-    fragment: cert.id,
-  })),
-  ...educationList.flatMap((entry) =>
-    (entry.degrees ?? [])
-      .filter((degree) => degree.status === 'completed')
-      .map((degree) => ({
-        date: degree.completed,
-        display: degree.completed_display,
-        kind: 'Degree completed',
-        group: 'degree',
-        title: degree.name,
-        detail: entry.institution,
-        route: '/education',
-        fragment: entry.id,
-      })),
-  ),
-].sort((a, b) => b.date.localeCompare(a.date));
-const timeline = timelineAll.slice(0, 8);
-const groupCount = (group) => timeline.filter((item) => item.group === group).length;
-const pluralize = (n, singular, plural) => `${numberWord(n)} ${n === 1 ? singular : plural}`;
-const activityParts = [
-  [groupCount('award'), 'award', 'awards'],
-  [groupCount('role'), 'role', 'roles'],
-  [groupCount('document'), 'research document', 'research documents'],
-  [groupCount('degree'), 'completed degree', 'completed degrees'],
-  [groupCount('certification'), 'certification', 'certifications'],
-]
-  .filter(([n]) => n > 0)
-  .map(([n, singular, plural]) => pluralize(n, singular, plural));
-
-// ---------------------------------------------------------------------------------------------
 // Page metadata and section summaries
+
+// "junior machine learning researcher at BISITE, University of Salamanca"
+const [, currentGroup, currentUniversity] = current.organization.match(/^(\S+) Research Group \((.+)\)$/) ?? [];
+expect(currentGroup && currentUniversity, 'the intro expects "<name> Research Group (<university>)" as the current organization');
+const currentRole = `${current.title.toLowerCase()} at ${currentGroup}, ${currentUniversity}`;
 
 const pages = {
   home: {
     path: '/',
-    title: `${person.name} — ${person.headline}`,
-    description: `${person.name}, ${lowerFirst(person.headline)} in ${person.location}, specialising in Transformer architectures, NLP and large language models.`,
+    title: `${person.name} — ${current.title}`,
+    description: `${person.name} is a ${currentRole}. Projects, experience, certifications and contact.`,
   },
   experience: {
     path: '/experience',
@@ -828,7 +735,6 @@ const pages = {
   },
 };
 
-expect(person.summary.text.includes('specialising in Transformer architectures, NLP and large language models'), 'home description quotes the summary');
 expect(standalone[0].id === 'cert-genai-llm', 'certifications description assumes the newest standalone certificate is GenAI');
 expect(thesisSource.data.dataset.includes('TCGA breast cancer RNA-seq'), 'thesis wording assumes TCGA breast cancer RNA-seq data');
 expect(traceSource.description_points[0].text.includes('PyTorch'), 'TRACE wording assumes a PyTorch reimplementation');
@@ -840,7 +746,7 @@ const projectDescriptions = {
   hackathon: `${hackathon.title}: offline Yorùbá–English AI tutor using hybrid RAG with Gemma 3. 1st place in the ProFuturo challenges at ${hackathon.award.event}.`,
   trace: `PyTorch reimplementation of the TRACE Transformer for clickstream user representations, evaluated on OTTO: average AUROC ${traceMain.auroc} and AUPRC ${traceMain.auprc}.`,
   thesis: `${thesis.context.documentType} (UPSA): classical and deep survival models on TCGA breast cancer RNA-seq data. Best model: ${thesisSource.results.best_model}, C-index ${thesisSource.results.best_model_c_index_display}.`,
-  reimplementations: `PyTorch reimplementations of ${numberWord(implementations.length)} machine learning papers (${reimplementations.highlight.note}), from Seq2Seq and Transformers to ViT and FT-Transformer.`,
+  reimplementations: `PyTorch reimplementations of ${numberWord(implementations.length)} machine learning papers (${statusCounts}), from Seq2Seq to ViT, FT-Transformer and Switch Transformers.`,
 };
 expect(traceSource.datasets[0].name.startsWith('OTTO'), 'TRACE description assumes OTTO as the primary dataset');
 expect(thesis.context.organization.endsWith('(UPSA)'), 'thesis description abbreviates the institution as UPSA');
@@ -852,8 +758,9 @@ expect(
   implementations[0].implementation?.includes('Seq2Seq') &&
     implementations[1].name === 'Attention Is All You Need' &&
     implementations[3].caveat?.includes('ViT') &&
-    implementations[4].caveat?.includes('FT-Transformer'),
-  'reimplementations description names #01 (Seq2Seq), #02, #04 (ViT) and #05 (FT-Transformer)',
+    implementations[4].caveat?.includes('FT-Transformer') &&
+    implementations[5].name.startsWith('Switch Transformers'),
+  'reimplementations description names #01 (Seq2Seq), #04 (ViT), #05 (FT-Transformer) and #06 (Switch Transformers)',
 );
 
 // Keyed by project kind; each page lives at /projects/<slug>.
@@ -875,15 +782,11 @@ for (const [key, page] of [...Object.entries(pages), ...Object.entries(projectPa
   expect(page.description.length < 160, `${key} description is ${page.description.length} characters (must be < 160)`);
 }
 
-// Author-provided on 2026-10-22; not in data.json. Shown with the location in Home At a glance, the
-// Contact intro and llms.txt only: meta descriptions, Open Graph, the share card and JSON-LD omit it.
+// Author-provided on 2026-10-22; not in data.json. Shown in Home About, the Contact intro and
+// llms.txt only: meta descriptions, Open Graph, the share card and JSON-LD omit it.
 const openTo = 'open to international roles and relocation';
 
 const ledes = {
-  homeFeatured:
-    "Four projects with public code: Twins for Change, a Yorùbá–English RAG tutor that won first place in the ProFuturo challenges at Hack4Edu 2026, a PyTorch reimplementation of the TRACE clickstream model, a bachelor's thesis on survival modelling with TCGA breast cancer RNA-seq data, and a repository of PyTorch paper reimplementations.",
-  homeActivity: `${upperFirst(listJoin(activityParts))} between ${timeline.at(-1).display} and ${timeline[0].display}, newest first.`,
-  homeAbout: `Who ${person.name} is and what he does, in his own words.`,
   experience: `Four positions since ${rangeStart(oldestRole.dates_display)}: three machine learning research roles in ${listJoin(researchCountries)}, and one machine learning and backend engineering role at ${otherRoles[0].organization}.`,
   skills: 'Programming languages, machine learning libraries, engineering tools and methods, plus spoken languages.',
   projects:
@@ -899,42 +802,28 @@ expect(upsa.degree_type === 'Dual B.S.', 'education lede assumes a Dual B.S.');
 // ---------------------------------------------------------------------------------------------
 // Home
 
-// Hero: two short sentences restating the CV summary. The hero does not show the headline (author
-// decision 2026-10-22); the full summary stays in the JSON-LD description and llms.txt.
-const heroLede =
-  'Specialising in Transformer architectures, NLP and large language models. ' +
-  `Reimplements state-of-the-art papers as reproducible PyTorch code, with research experience across ${numberWord(researchRoles.length)} labs in ${listJoin(researchCountries)}.`;
-for (const phrase of [
-  'specialising in Transformer architectures, NLP and large language models',
-  'Reimplements state-of-the-art papers into reproducible PyTorch codebases',
-  `experience across ${numberWord(researchRoles.length)} research labs in ${listJoin(researchCountries)}`,
-]) {
-  expect(person.summary.text.includes(phrase), `hero lede restates "${phrase}", which the summary no longer says`);
-}
-expect(heroLede.split(/\s+/).length <= 32, 'hero lede should stay at 32 words or fewer');
-expect(!heroLede.toLowerCase().includes(person.headline.toLowerCase()), 'hero lede should not repeat the headline');
+// About: the last two sentences of "Who I am", verbatim; the first one repeats the intro. The rest of the
+// author's text is on Experience, Education and Contact.
+const whoIAm = person.about.find((item) => item.heading === 'Who I am');
+const aboutStart = whoIAm?.text.indexOf('Originally from Guatemala');
+expect(whoIAm?.verbatim === true && aboutStart > 0, 'Home quotes "Who I am" from "Originally from Guatemala"');
 
-// About: two of the four Background.md blocks, verbatim. Education and interests are covered by
-// At a glance and /education.
-const homeAbout = ['Who I am', 'What I do'].map((heading) => {
-  const block = person.about.find((item) => item.heading === heading);
-  expect(block?.verbatim === true, `expected a verbatim about block "${heading}"`);
-  return { heading: block.heading, text: block.text };
+// Home project rows: the project's metric with a one-line description in plain words.
+const homeProject = (project, text, label = project.metric.label) => ({
+  title: project.title,
+  path: project.path,
+  text,
+  figure: project.metric.figure,
+  label,
+  date: project.date ?? null,
+  dateDisplay: project.dateDisplay ?? null,
 });
-
-// At a glance counts, each linked to its page. Counted from the content, never typed in.
-const homeStats = [
-  { value: experience.length, label: 'Roles', path: '/experience' },
-  { value: projectCards.length, label: 'Projects', path: '/projects' },
-  // Implementations with status Completed (author wording 2026-10-22, QA B10): not every one is a
-  // faithful reimplementation of its paper, and #01 covers two papers.
-  {
-    value: implementations.filter((item) => item.statusKey === 'done').length,
-    label: 'Completed implementations',
-    path: reimplementations.path,
-  },
-  // Every course certificate: the standalone ones plus the courses inside each specialization.
-  { value: certifications.length, label: 'Certifications', path: '/certifications' },
+expect(countStatus('Completed') === implementations.length, 'Home says every listed paper is completed');
+const homeProjects = [
+  homeProject(hackathon, `An offline AI tutor for bilingual Yorùbá–English classrooms, made at ${hackathon.award.event}.`),
+  homeProject(trace, 'A Transformer that learns user representations from clickstream data. Research project at HSLU, Lucerne.'),
+  homeProject(thesis, `Classical and deep survival models on breast cancer RNA-seq data. ${thesis.context.documentType}.`),
+  homeProject(reimplementations, 'I learn by implementing the papers I read, in PyTorch: from Seq2Seq to Switch Transformers.', 'papers completed'),
 ];
 
 // Open Graph share card (1200×630), rendered from scripts/og-card.html with the local Chrome; the
@@ -1109,22 +998,19 @@ const contentFiles = {
     links,
   },
   home: {
-    heroLede,
-    stats: homeStats,
-    ledes: { featured: ledes.homeFeatured, activity: ledes.homeActivity, about: ledes.homeAbout },
-    currentRole: {
-      id: current.id,
-      title: current.title,
-      organization: current.organization,
-      organizationUrl: current.organization_url ?? null,
-      datesDisplay: current.dates_display,
-    },
-    openTo: upperFirst(openTo),
-    education: { id: upsa.id, degreeType: upsa.degree_type, program: upsa.program, institution: upsa.institution, datesDisplay: upsa.dates_display },
-    interests: person.interests.items,
-    about: homeAbout,
-    projectCards,
-    timeline: timeline.map(({ group, ...item }) => ({ detailUrl: null, ...item })),
+    intro: `I’m a ${currentRole}.`,
+    projects: homeProjects,
+    about: `${whoIAm.text.slice(aboutStart)} I’m ${openTo}.`,
+    background: [
+      ...experience.map((role) => ({
+        dates: role.dates_display,
+        title: role.title,
+        organization: role.organization,
+        route: '/experience',
+        fragment: role.id,
+      })),
+      { dates: upsa.dates_display, title: `${upsa.degree_type}, ${upsa.program}`, organization: upsa.institution, route: '/education', fragment: upsa.id },
+    ],
     jsonLd: personJsonLd,
   },
   experience: {
@@ -1182,7 +1068,14 @@ Sitemap: ${abs('/sitemap.xml')}
 
 const implementationLine = (item) => {
   const paper = item.papers[0];
-  const what = item.implementation ?? item.note;
+  const what = [
+    item.implementation ?? item.note,
+    item.architecture && `Architecture: ${item.architecture}`,
+    item.dataset && `Dataset: ${item.dataset}`,
+    item.training && `Training: ${item.training}`,
+  ]
+    .filter(Boolean)
+    .join(' ');
   return `  - ${item.number} ${item.name} (${item.status}). Based on "${paper.title}" (arXiv:${paper.arxivId}). ${what}`;
 };
 
@@ -1200,7 +1093,7 @@ const llms = `# ${person.name}
 ## Projects
 
 - [${hackathon.title}](${pageUrl(hackathon.path)}): ${hackathon.award.text} at ${hackathon.award.event}. ${hackathon.summary} ${hackathon.problem} ${hackathon.points.join(' ')} Corpus: ${hackathon.dataset.total} rows (${hackathon.dataset.rows.map((row) => `${row.subject}: ${row.source}`).join('; ')}). Code: ${hackathon.repository.url}. Live site: ${hackathon.liveSite.url}
-- [${trace.title}](${pageUrl(trace.path)}): ${trace.summary} ${trace.points[0]} Result: ${trace.highlight.value} for ${trace.highlight.note}. Code: ${trace.repository.url}. ${trace.pdf.documentType} (PDF): ${abs(trace.pdf.href)}
+- [${trace.title}](${pageUrl(trace.path)}): ${trace.summary} ${trace.points[0]} Result: ${trace.metric.figure} ${trace.metric.label} (${trace.metric.note}). Code: ${trace.repository.url}. ${trace.pdf.documentType} (PDF): ${abs(trace.pdf.href)}
 - [${thesis.title}](${pageUrl(thesis.path)}): ${thesis.context.documentType}, ${thesis.context.organization}, ${thesis.dateDisplay}. ${thesis.summary} Data: ${thesis.data.dataset}; ${thesis.data.patients}. Models: ${thesis.method.models.join(', ')}. ${thesis.results.findings[0]} Code: ${thesis.repository.url}. Thesis (PDF): ${abs(thesis.pdf.href)}
 - [${reimplementations.title}](${pageUrl(reimplementations.path)}): ${reimplementations.summary} Code: ${reimplementations.repository.url}. Papers:
 ${implementations.map(implementationLine).join('\n')}

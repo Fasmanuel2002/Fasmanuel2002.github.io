@@ -1,100 +1,71 @@
 /* ==========================================================================
-   Manuel Fas, portfolio. Design system, simplified on 2026-10-19, polished on
-   2026-10-21. The site's own identity with less on the page: one reading
-   column on warm paper, deep teal ink for headings, header and footer, teal
-   text links and a vermilion accent kept for small labels and markers. A dark
-   theme inverts the page to deep ink with paper-coloured text. Self-hosted
-   fonts: Newsreader (headings) and Atkinson Hyperlegible Next (body).
+   Manuel Fas, portfolio. Design system, redesigned 2026-12-23.
+   The palette is Salamanca's: warm paper, near-black ink, golden sandstone and
+   one accent, almagre, the red ochre of the monograms painted on the walls of
+   its university. One 12-column grid: a 3-column rail (results, dates, section
+   titles) and 9 columns of content. Hairlines instead of boxes.
+   Self-hosted fonts: Ibarra Real Nova (display) and Schibsted Grotesk (text). Their @font-face
+   rules are in index.html, because the build leaves @font-face out of the CSS it inlines.
    ========================================================================== */
-
-@font-face {
-  font-family: 'Newsreader';
-  src: url('/fonts/newsreader-latin-var.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Atkinson Hyperlegible Next';
-  src: url('/fonts/atkinson-hyperlegible-next-latin-var.woff2') format('woff2');
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
 
 :root {
   color-scheme: light;
 
-  /* Text contrast on --paper: text 13.97:1, ink 13.43:1, muted 6.97:1, link 7.56:1, accent
-     6.33:1. On --ink: on-ink 13.43:1, on-ink-muted 7.81:1, amber 7.11:1. */
-  --ink: #0f2a32;
-  --text: #14262c;
-  --muted: #44555a;
-  --paper: #f5f2ea;
-  --rule: #d9d3c5;
-  --link: #0b5560;
-  --accent: #9c370b;
-  --amber: #f0a23b;
-  --on-ink: #f5f2ea;
-  --on-ink-muted: #a9bfc1;
-  --link-line: rgb(11 85 96 / 0.4);
+  --paper: #faf8f2;
+  --ink: #141413;
+  --muted: #5c5850;
+  --rule: #ddd6c7;
+  --sand: #e9dfcb;
+  --accent: #96281b;
 
-  /* The header, footer and back-to-top button: the same ink bar in both themes. */
-  --bar: #0f2a32;
-  --bar-edge: transparent;
-
-  /* Theme-dependent details: which icon the theme toggle shows (the moon offers the dark theme),
-     the employer logos (blended into the paper here, on a white chip in the dark theme) and the
-     portrait (its white background is toned down slightly on the dark page). */
+  /* Theme-dependent details: which icon the theme toggle shows (the moon offers the dark theme) and
+     the employer logos (blended into the paper here, on a white chip in the dark theme). */
   --icon-moon: block;
   --icon-sun: none;
   --logo-blend: multiply;
   --logo-chip: transparent;
   --logo-pad: 0;
-  --photo-filter: none;
 
-  --font-display: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  --font-body: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif;
-  --measure: 46rem;
-  /* One frame for the header, main and footer on every route: the reading column, widened from
-     64rem. Home fills the frame; inner pages centre their 46rem column in it. */
-  --frame: 46rem;
+  --font-display: 'Ibarra Real Nova', 'Display Fallback', Georgia, serif;
+  --font-body: 'Schibsted Grotesk', 'Text Fallback', ui-sans-serif, system-ui, sans-serif;
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --gap: clamp(1.25rem, 2.4vw, 2rem);
+  /* Width of the 3-column rail plus one gap: where the 9 content columns start. */
+  --inset: 0rem;
+  --frame: 78rem;
+  --measure: 44rem;
+  --header: 4rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @media (min-width: 64rem) {
   :root {
-    --frame: 70rem;
+    --inset: calc((100% + var(--gap)) / 4);
+    --header: 5rem;
   }
 }
 
-/* Dark theme: deep ink page (darker than the ink bar, which keeps its colour), paper-coloured
-   text, lightened teal links and vermilion. It applies when the system prefers dark and the
-   reader has not picked light, or when the reader picks dark with the header toggle.
-   Text contrast on --paper #0a1b21: text 13.52:1, ink 15.75:1, muted 7.91:1, link 9.17:1, accent
-   7.24:1. The bar keeps its values: on-ink 13.43:1, on-ink-muted 7.81:1, amber 7.11:1.
-   The selectors say `html` rather than `:root` (the same element) on purpose: the build inlines
-   only the CSS whose selectors match the prerendered page, testing them with pseudo-classes
-   removed. `html:not(…)` and `html:is(…)` reduce to `html` and stay inlined, so a dark page is
-   dark from the first paint; `:root[data-theme='dark']` would be left out and flash light. */
+/* Dark theme: warm near-black with paper-coloured text and a lighter almagre. It applies when the
+   system prefers dark and the reader has not picked light, or when the reader picks dark with the
+   header toggle. The selectors say `html` rather than `:root` (the same element) on purpose: the
+   build inlines only the CSS whose selectors match the prerendered page, testing them with
+   pseudo-classes removed. `html:not(…)` and `html:is(…)` reduce to `html` and stay inlined, so a
+   dark page is dark from the first paint; `:root[data-theme='dark']` would be left out and flash. */
 @media (prefers-color-scheme: dark) {
   html:not([data-theme='light']) {
     color-scheme: dark;
-    --ink: #f5f2ea;
-    --text: #e6e1d6;
-    --muted: #9fb1b4;
-    --paper: #0a1b21;
-    --rule: #24414a;
-    --link: #7cc7cf;
-    --accent: #f08c5f;
-    --link-line: rgb(124 199 207 / 0.45);
-    --bar-edge: #24414a;
+    --paper: #171613;
+    --ink: #f3efe5;
+    --muted: #aca598;
+    --rule: #38352d;
+    --sand: #3d382d;
+    --accent: #ec907e;
     --icon-moon: none;
     --icon-sun: block;
     --logo-blend: normal;
     --logo-chip: #ffffff;
     --logo-pad: 0.3rem;
-    --photo-filter: brightness(0.92);
   }
 }
 
@@ -102,24 +73,19 @@
    data-theme='light' turns the block above off, which forces the light theme. */
 html:is([data-theme='dark']) {
   color-scheme: dark;
-  --ink: #f5f2ea;
-  --text: #e6e1d6;
-  --muted: #9fb1b4;
-  --paper: #0a1b21;
-  --rule: #24414a;
-  --link: #7cc7cf;
-  --accent: #f08c5f;
-  --link-line: rgb(124 199 207 / 0.45);
-  --bar-edge: #24414a;
+  --paper: #171613;
+  --ink: #f3efe5;
+  --muted: #aca598;
+  --rule: #38352d;
+  --sand: #3d382d;
+  --accent: #ec907e;
   --icon-moon: none;
   --icon-sun: block;
   --logo-blend: normal;
   --logo-chip: #ffffff;
   --logo-pad: 0.3rem;
-  --photo-filter: brightness(0.92);
 }
 
-/* The header's theme toggle offers the other theme: a moon in the light theme, a sun in the dark. */
 .theme-toggle__moon {
   display: var(--icon-moon);
 }
@@ -137,26 +103,32 @@ html:is([data-theme='dark']) {
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header) + 1.5rem);
 }
 
 body {
   margin: 0;
   background: var(--paper);
-  color: var(--text);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.6;
   overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--sand);
 }
 
 h1,
 h2,
 h3 {
   margin: 0;
-  color: var(--ink);
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -182,17 +154,12 @@ img {
   height: auto;
 }
 
-time,
-table {
-  font-variant-numeric: tabular-nums;
-}
-
 a {
-  color: var(--link);
+  color: inherit;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--link-line);
-  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.22em;
 }
 
 a:hover,
@@ -202,9 +169,8 @@ a:hover,
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 1px;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 main:focus {
@@ -224,21 +190,15 @@ main:focus {
   border: 0;
 }
 
+/* One frame for the header, main and footer on every route. */
 .wrap {
-  width: min(100% - 2.5rem, var(--frame));
+  width: min(100% - 2 * var(--gutter), var(--frame));
   margin-inline: auto;
 }
 
-/* Each page is rendered next to <router-outlet> in <main>. Inner pages keep the 46rem reading
-   column, centred in the frame; Home spans the whole frame, edge to edge with header and footer. */
+/* Each page is rendered next to <router-outlet> in <main>. */
 main > :not(router-outlet) {
   display: block;
-  width: min(100%, var(--measure));
-  margin-inline: auto;
-}
-
-main > app-home {
-  width: auto;
 }
 
 /* Keep the footer at the bottom of short pages */
@@ -252,95 +212,261 @@ app-root > main {
   flex: 1 0 auto;
 }
 
+/* The 12-column grid. Below 64rem everything stacks in one column. */
+@media (min-width: 64rem) {
+  .row,
+  .page-head,
+  .section,
+  .entry--dated,
+  .impl {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-content: start;
+  }
+
+  /* Content sits in the 9 columns after the rail unless a rule below says otherwise. */
+  .page-head > *,
+  .section > *,
+  .entry--dated > *,
+  .impl > * {
+    grid-column: 4 / -1;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Shared text styles
    -------------------------------------------------------------------------- */
 
-/* Small uppercase labels */
 .label,
-.kind,
-.glance__title,
-.glance__list dt,
+.section__lede,
 .facts > div > dt,
-.status,
-.data-table thead th {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.kind,
-.impl__num,
-.tasks dt,
-.points li::marker {
-  color: var(--accent);
-}
-
-/* Secondary text: metadata, summaries of sections, captions */
-.label,
-.glance__title,
-.glance__list dt,
-.facts > div > dt,
-.status,
 .data-table thead th,
 .page-meta,
 .breadcrumb ol,
-.section__lede,
 .entry__when,
 .entry__meta,
 .entry__place,
 .tech,
-.result,
 .sub,
-.news time,
-.news__detail,
-.papers span,
+.papers li > span,
 .caveat,
+.status,
 .figure__caption,
 .table-figure figcaption {
   color: var(--muted);
 }
 
 .page-meta,
+.section__lede,
 .entry__when,
 .tech,
 .sub,
-.news time,
-.news__detail,
-.papers span,
+.papers li > span,
 .caveat,
+.status,
+.figure__caption,
 .table-figure figcaption {
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
 .sub,
-.papers span,
+.papers li > span,
 .figure__credit {
   display: block;
 }
 
-.link-list a,
-.breadcrumb a,
-.citation a,
-.papers a,
-.news__title,
-.disclosure summary {
-  font-weight: 600;
-}
-
 .link-list,
 .breadcrumb ol,
-.news,
 .papers {
   padding: 0;
   list-style: none;
 }
 
-.label {
-  margin-right: 0.4rem;
+.page-head > p,
+.section > p,
+.points,
+.impl > p {
+  max-width: var(--measure);
+}
+
+/* Links in a row, separated by space */
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.75rem;
+  margin-top: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Project rows (/projects)
+   -------------------------------------------------------------------------- */
+
+.section__title--large {
+  font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-block: 1.75rem 2rem;
+}
+
+/* The hairline above each row, and the ink line that draws over it on hover and focus. */
+.row::before,
+.row::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left;
+}
+
+.row::after {
+  background: var(--ink);
+  transform: scaleX(0);
+}
+
+app-project-list {
+  display: block;
+}
+
+.row__metric {
+  order: -1;
+  margin-bottom: 1rem;
+}
+
+.row__figure {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3.75rem, 3rem + 2.6vw, 5.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+}
+
+.row__label {
+  display: block;
+  margin-top: 0.6rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.row__note {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.row__title {
+  font-size: clamp(1.6rem, 1.35rem + 1vw, 2.25rem);
+}
+
+.row__link {
+  text-decoration: none;
+}
+
+/* The title link covers the row; the row's other links sit above it. */
+.row__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.row__link:focus-visible {
+  outline: none;
+}
+
+.row:has(.row__link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.row__links,
+.row__meta a {
+  position: relative;
+  z-index: 2;
+}
+
+.row__links {
+  width: fit-content;
+}
+
+.row__summary {
+  max-width: 36rem;
+  margin-top: 0.75rem;
+}
+
+.row__meta {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.row__arrow {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .row {
+    display: grid;
+    padding-block: 2.25rem 2.75rem;
+  }
+
+  .row__metric {
+    grid-column: 1 / 4;
+    margin-bottom: 0;
+  }
+
+  .row__body {
+    grid-column: 4 / 10;
+  }
+
+  .row__meta {
+    grid-column: 10 / -1;
+    margin: 0.5rem 2.5rem 0 0;
+  }
+
+  .row__arrow {
+    position: absolute;
+    top: 2.6rem;
+    right: 0;
+    display: block;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    opacity: 0;
+    transform: translateX(-0.75rem);
+  }
+}
+
+@media (hover: hover) {
+  .row:hover .row__link {
+    color: inherit;
+  }
+
+  .row:hover .row__figure {
+    color: var(--accent);
+  }
+}
+
+.row:hover::after,
+.row:focus-within::after {
+  transform: none;
+}
+
+.row:hover .row__arrow,
+.row:focus-within .row__arrow {
+  opacity: 1;
+  transform: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -348,50 +474,52 @@ app-root > main {
    -------------------------------------------------------------------------- */
 
 .page-head {
-  padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(1.75rem, 4vw, 2.5rem);
+  padding-block: clamp(2.5rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem);
 }
 
 .page-title {
-  font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.25rem);
-  font-weight: 560;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-}
-
-.page-title--name {
-  font-size: clamp(2.75rem, 1.9rem + 3.6vw, 4.25rem);
+  font-size: clamp(3rem, 1.8rem + 4.8vw, 5.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .page-title--project {
-  font-size: clamp(1.9rem, 1.45rem + 1.9vw, 2.6rem);
-  line-height: 1.1;
+  max-width: 22em;
+  font-size: clamp(2.25rem, 1.4rem + 3.3vw, 4.25rem);
+  letter-spacing: -0.025em;
+  line-height: 1.04;
 }
 
 .lede {
-  margin-top: 1.1rem;
-  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);
-  line-height: 1.55;
+  margin-top: 1.5rem;
+  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  line-height: 1.5;
 }
 
 .page-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin-bottom: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.page-meta > * {
+  display: block;
 }
 
 .breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 0.55rem;
-  margin: 0 0 1.5rem;
-  font-size: 0.92rem;
+  gap: 0.2rem 0.6rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.page-title--project {
+  margin-top: 1.25rem;
 }
 
 .breadcrumb li:not(:last-child)::after {
   content: '/';
   content: '/' / '';
-  margin-left: 0.55rem;
+  margin-left: 0.6rem;
 }
 
 /* The full title is the h1 just below; here it is shortened visually only. */
@@ -404,203 +532,230 @@ app-root > main {
   vertical-align: bottom;
 }
 
-/* Plain text links separated by spacing */
-.link-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.5rem;
+@media (min-width: 64rem) {
+  .page-head > .page-title,
+  .page-head > .breadcrumb {
+    grid-column: 1 / -1;
+  }
+
+  .page-head > .lede {
+    grid-column: 4 / 12;
+    margin-top: 3rem;
+  }
+
+  .page-head > .page-meta {
+    grid-column: 1 / 4;
+    grid-row: 3;
+    margin-top: 3.35rem;
+  }
+
+  .page-head > .page-meta ~ .lede {
+    grid-row: 3;
+  }
+}
+
+/* Headline result of a project page (app-result), set larger than on the project rows */
+app-result {
+  display: block;
+  margin-top: 2.5rem;
+}
+
+.result__figure {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 3.5rem + 4vw, 7.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.85;
+}
+
+.result__label {
+  display: block;
   margin-top: 1rem;
+  font-weight: 500;
 }
 
-.page-head .link-list {
-  margin-top: 1.5rem;
-}
-
-/* A row of links that wraps between links, never inside one */
-.link-list--row li {
-  white-space: nowrap;
-}
-
-.glance__title {
-  margin-bottom: 0.6rem;
+.result__note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 
 /* --------------------------------------------------------------------------
    Sections and entries
    -------------------------------------------------------------------------- */
 
-.section {
-  margin-top: clamp(2.75rem, 7vw, 3.75rem);
-  padding-top: 1.25rem;
+.section{
+  margin-top: clamp(4rem, 9vw, 7rem);
+  padding-top: 1.5rem;
   border-top: 1px solid var(--rule);
 }
 
 .section__title {
-  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.9rem);
+  font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem);
 }
 
 .section__lede {
+  max-width: var(--measure);
   margin-top: 0.6rem;
 }
 
-.entries {
-  border-top: 1px solid var(--rule);
+.section > .section__title + :not(.section__lede) {
+  margin-top: 1rem;
 }
 
-.entry,
-.impl {
-  padding-block: 2rem;
+/* On inner pages the sections follow each other more closely than on Home. */
+main > :not(app-home) > .section {
+  margin-top: clamp(3rem, 6vw, 5rem);
 }
 
-.entry,
-.impl {
-  scroll-margin-top: 1.5rem;
+main > :not(app-home) > .page-head + .section {
+  margin-top: 0;
 }
 
-.entry + .entry,
-.impl + .impl {
-  border-top: 1px solid var(--rule);
-}
+@media (min-width: 64rem) {
+  /* The title stays in the rail beside its content, in view while the section scrolls. */
+  .section > .section__title {
+    position: sticky;
+    top: calc(var(--header) + 1.5rem);
+    grid-column: 1 / 4;
+    grid-row: 1 / span 30;
+    align-self: start;
+  }
 
-/* Dated entries: the dates sit in a narrow rail from 48rem */
-.entry--dated {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.35rem 2rem;
-}
+  .section > .section__title + *,
+  .section > .section__title + :not(.section__lede) {
+    margin-top: 0.35rem;
+  }
 
-@media (min-width: 48rem) {
-  .entry--dated {
-    grid-template-columns: 9rem minmax(0, 1fr);
-    column-gap: 1.75rem;
+  /* Reimplementations: the title sits above, because each entry uses the whole grid. */
+  .section--wide {
+    display: block;
+  }
+
+  .section--wide > .section__title {
+    position: static;
   }
 }
 
+.entries,
+main > * > .facts,
+main > * > .back {
+  margin-left: var(--inset);
+}
+
+.entries:has(> .entry--dated:not(.entry--compact)) {
+  margin-left: 0;
+}
+
+.section > .entries {
+  margin-top: 1.25rem;
+  margin-left: 0;
+}
+
+.entry,
+.impl {
+  padding-block: 2.25rem 2.75rem;
+  border-top: 1px solid var(--rule);
+}
+
 .entry__when {
-  padding-top: 0.3rem;
+  margin-bottom: 0.5rem;
 }
 
 .entry__when time {
   display: inline-block;
 }
 
+@media (min-width: 64rem) {
+  .entry--dated > .entry__when {
+    grid-column: 1 / 4;
+    margin: 0.45rem 0 0;
+  }
+}
+
 .entry__head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .entry__title {
-  font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem);
-  line-height: 1.2;
+  font-size: clamp(1.6rem, 1.35rem + 1vw, 2.25rem);
 }
 
-/* A heading that is a link (project titles): ink, underlined only on hover and keyboard focus. */
-.title-link {
-  color: var(--ink);
-  text-decoration-line: none;
+.entry__meta,
+.entry__place {
+  margin-top: 0.4rem;
 }
 
-.title-link:hover,
-.title-link:focus-visible {
-  text-decoration-line: underline;
-}
-
-.entry__meta {
-  margin-top: 0.35rem;
+.entry__meta + .entry__place {
+  margin-top: 0;
 }
 
 .entry__text {
-  margin-top: 0.6rem;
-}
-
-.kind {
-  margin-bottom: 0.3rem;
+  max-width: var(--measure);
+  margin-top: 0.9rem;
 }
 
 /* Employer logos: small, quiet marks; the organization name is the link. The files are drawn on
    white: blended into the paper in the light theme, on a white chip in the dark theme. */
 .entry__logo {
   flex: none;
-  width: 3rem;
-  height: 3rem;
+  width: 3.25rem;
+  height: 3.25rem;
   padding: var(--logo-pad);
   object-fit: contain;
-  border-radius: 0.3rem;
   background: var(--logo-chip);
   filter: grayscale(1) contrast(1.2);
   mix-blend-mode: var(--logo-blend);
-  opacity: 0.85;
+  opacity: 0.8;
 }
 
 .entry h3:not(.entry__title) {
-  margin-top: 1.5rem;
-  font-size: 1.2rem;
+  margin-top: 2rem;
+  font-size: 1.4rem;
 }
 
-/* The title of the work, under its h3 label: lighter than the heading so the two do not compete. */
 .thesis-title {
-  margin-top: 0.4rem;
-  color: var(--ink);
+  max-width: 34rem;
+  margin-top: 0.5rem;
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 500;
+  font-size: 1.4rem;
   line-height: 1.3;
 }
 
 .tech {
-  margin-top: 0.75rem;
-}
-
-/* Headline result (app-result): the figures are the anchor, set large in the display font with
-   tabular numerals; the words between them and the note below stay small and grey. */
-app-result {
-  display: block;
-}
-
-.result {
+  max-width: var(--measure);
   margin-top: 1.1rem;
 }
 
-.result__value {
-  display: block;
-  line-height: 1.25;
-}
-
-.result__figure {
+.label {
+  margin-right: 0.3rem;
   color: var(--ink);
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 1.6rem + 1.2vw, 2.4rem);
   font-weight: 500;
-  font-variant-numeric: lining-nums tabular-nums;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-}
-
-.result__note {
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 0.9rem;
-  line-height: 1.5;
 }
 
 .points {
-  margin-top: 0.75rem;
+  margin-top: 1.1rem;
   padding-left: 1.15rem;
 }
 
 .points li + li {
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.points li::marker {
+  color: var(--accent);
 }
 
 /* Key-value metadata */
-
 .facts > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.15rem 1.5rem;
-  padding-block: 0.65rem;
+  gap: 0.1rem var(--gap);
+  padding-block: 0.85rem;
   border-top: 1px solid var(--rule);
 }
 
@@ -608,34 +763,48 @@ app-result {
   border-bottom: 1px solid var(--rule);
 }
 
+.facts > div > dd {
+  max-width: 40rem;
+}
+
 @media (min-width: 40rem) {
   .facts > div {
-    grid-template-columns: 10rem minmax(0, 1fr);
+    grid-template-columns: 11rem minmax(0, 1fr);
   }
 
   .facts--names > div {
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: 15rem minmax(0, 1fr);
   }
 }
 
 .section .facts,
 .entry .facts {
-  margin-top: 1.25rem;
-}
-
-.facts > div > dt {
-  padding-top: 0.2rem;
+  margin-top: 1.5rem;
 }
 
 /* Variant whose terms are names (datasets), not labels */
 .facts--names > div > dt {
-  padding-top: 0;
-  color: var(--text);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.65;
-  text-transform: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Contact: the details are the page, so they are set in the display font on the full grid. */
+.facts--large > div {
+  align-items: baseline;
+  padding-block: 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  .facts--large > div {
+    grid-template-columns: calc((100% - 3 * var(--gap)) / 4) minmax(0, 1fr);
+  }
+}
+
+.facts--large dd {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.25rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .tasks > div {
@@ -644,243 +813,205 @@ app-result {
 }
 
 .tasks dt {
-  flex: 0 0 2.75rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1.9;
+  flex: 0 0 3rem;
+  font-weight: 500;
 }
 
-/* Recent activity: date, then title, kind and organization */
+/* --------------------------------------------------------------------------
+   Home. Preview for the author (2026-12-23): palette, fonts and layout below apply to Home only.
+   When approved, the tokens move to :root and the other pages follow.
+   -------------------------------------------------------------------------- */
 
-.news {
-  margin-top: 1.5rem;
+html:root:has(app-home) {
+  --paper: #f4f2e7;
+  --ink: #2d2c20;
+  --muted: #646150;
+  --rule: #d8d4bf;
+  --sand: #e2dfc9;
+  --accent: #58602a;
+  --font-display: 'Andada Pro', 'Andada Fallback', Georgia, serif;
+  --font-body: 'Alegreya Sans', 'Alegreya Fallback', system-ui, sans-serif;
+  --frame: 66rem;
 }
 
-.news li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.1rem 2rem;
-}
-
-.news li + li {
-  margin-top: 1.1rem;
-}
-
-@media (min-width: 40rem) {
-  .news li {
-    grid-template-columns: 7.5rem minmax(0, 1fr);
+@media (prefers-color-scheme: dark) {
+  html:root:has(app-home):not([data-theme='light']) {
+    --paper: #1d1d16;
+    --ink: #ece9da;
+    --muted: #aba792;
+    --rule: #3b3a2d;
+    --sand: #45442f;
+    --accent: #b9c07e;
   }
 }
 
-.news__title {
-  line-height: 1.45;
+html:root:has(app-home):is([data-theme='dark']) {
+  --paper: #1d1d16;
+  --ink: #ece9da;
+  --muted: #aba792;
+  --rule: #3b3a2d;
+  --sand: #45442f;
+  --accent: #b9c07e;
 }
 
-.news__detail .kind {
-  margin: 0 0.4rem 0 0;
-}
-
-/* Home hero: the portrait sits above the name on small screens and on the right from 40rem */
-
-.home-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'photo' 'title' 'lede' 'links';
-}
-
-.home-hero > h1 {
-  grid-area: title;
-}
-
-.home-hero > .lede {
-  grid-area: lede;
-}
-
-.home-hero > .link-list {
-  grid-area: links;
-}
-
-.home-hero__photo {
-  grid-area: photo;
-  margin-bottom: 1.5rem;
-}
-
-/* A circle: the photo's white background reads as a clean disc on the paper. The file is
-   400×400, so it is never shown wider than 12rem (192 CSS px). */
-.home-hero__photo img {
-  width: 7.5rem;
-  border-radius: 50%;
-  filter: var(--photo-filter);
-}
-
-@media (min-width: 40rem) {
-  .home-hero {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      'title photo'
-      'lede photo'
-      'links photo';
-    column-gap: 2.5rem;
-  }
-
-  .home-hero__photo {
-    align-self: center;
-    margin-bottom: 0;
-  }
-
-  .home-hero__photo img {
-    width: clamp(9rem, 15vw, 10.5rem);
-  }
-}
-
-/* The hero's primary action: bolder, with a full-strength underline and an arrow. Still a link. */
-.link-list .primary-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3em;
-  font-weight: 700;
-  text-decoration-thickness: 2px;
-  text-decoration-color: currentColor;
-}
-
-.primary-link svg {
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.25;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Home from 64rem: the hero, the At a glance strip and the About | Recent activity block fill the
-   70rem frame, edge to edge with the header and footer, on one 3fr / 2fr grid. */
-
-@media (min-width: 64rem) {
-  .home-hero,
-  .home-columns {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    column-gap: 2.5rem;
-  }
-
-  .home-hero__photo {
-    justify-self: end;
-  }
-
-  .home-hero__photo img {
-    width: 12rem;
-  }
-
-  .home-columns {
-    display: grid;
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .home-columns > .section {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .home-columns > .section + .section {
-    padding-left: 2.5rem;
-    border-left: 1px solid var(--rule);
-  }
-
-  /* The narrow column stacks date, title and organization */
-  .home-columns .news li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* About is much shorter than Recent activity, so on screens tall enough to show all of it, it
-   stays beside the list while the reader scrolls (both in view at once, as the author asked). */
-@media (min-width: 64rem) and (min-height: 40rem) {
-  .home-columns > .section:first-child {
-    position: sticky;
-    top: 2rem;
-    align-self: start;
-  }
-}
-
-.about {
-  margin-top: 1.25rem;
-}
-
-.about h3 {
-  margin-top: 1.1rem;
-  font-size: 1.1rem;
-}
-
-.about h3:first-child {
-  margin-top: 0;
-}
-
-.about h3 + p {
-  margin-top: 0.2rem;
-}
-
-/* At a glance: a strip of small label/value pairs directly under the hero */
-.glance {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
-}
-
-.glance__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
-  gap: 1rem 1.25rem;
-  font-size: 0.95rem;
+/* Alegreya Sans runs small and has old-style figures by default. */
+html:has(app-home) body {
+  font-size: 1.1875rem;
   line-height: 1.5;
+  font-variant-numeric: lining-nums;
 }
 
-.glance__list dd {
-  margin-top: 0.2rem;
+html:has(app-home) :is(.site-nav__link, .site-footer) {
+  font-size: 1.0625rem;
 }
 
-/* Counts above the label/value pairs. Each links to its page; the number counts up on scroll. */
-.stats {
+app-home a {
+  color: var(--accent);
+}
+
+app-home h3 a:not(:hover) {
+  text-decoration-color: transparent;
+}
+
+/* The opening: name, one sentence, links; the portrait beside them. */
+.intro {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.25rem;
-  margin: 0 0 1.5rem;
-  padding: 0 0 1.25rem;
-  border-bottom: 1px solid var(--rule);
-  list-style: none;
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(1.5rem, 5vw, 4rem) clamp(3.5rem, 7vw, 5.5rem);
 }
 
-@media (min-width: 40rem) {
-  .stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.stats a {
-  display: flex;
-  flex-direction: column;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.stats__num {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 1.8rem + 1.6vw, 3rem);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+.intro__name {
+  font-size: clamp(3rem, 2.2rem + 3.6vw, 5rem);
   line-height: 1;
 }
 
-.stats__label {
-  margin-top: 0.35rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+.intro__line {
+  max-width: 24em;
+  margin-top: 1.25rem;
+  font-size: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  line-height: 1.4;
 }
 
-.stats a:hover .stats__num,
-.stats a:hover .stats__label {
-  color: var(--accent);
+.intro__photo img {
+  width: 100%;
+  max-width: 24rem;
+}
+
+/* On phones the photo comes first, so the name does not repeat right under the header. */
+@media (max-width: 47.99rem) {
+  .intro__photo {
+    order: -1;
+  }
+}
+
+@media (min-width: 48rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) clamp(15rem, 32%, 21rem);
+    align-items: end;
+  }
+}
+
+.home-section {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.home-section > h2 {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+}
+
+/* Projects, ruled like a results table in a paper: heavy rules outside, hairlines inside. */
+.results {
+  padding: 0;
+  border-block: 2px solid var(--ink);
+  list-style: none;
+}
+
+.results > li {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding-block: 1.25rem 1.4rem;
+}
+
+.results > li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.results h3 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.results h3 + p {
+  max-width: 32rem;
+  margin-top: 0.3rem;
+}
+
+.results__figure {
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 0.9;
+}
+
+.results time,
+.background__dates {
+  color: var(--muted);
+}
+
+@media (min-width: 48rem) {
+  .results > li {
+    grid-template-columns: minmax(0, 1fr) 14rem 7.5rem;
+  }
+
+  .results__result > span {
+    display: block;
+  }
+
+  .results__result > span + span {
+    margin-top: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .results time {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.home-about {
+  max-width: 38rem;
+  margin-bottom: 2rem;
+}
+
+/* About: the text beside the short CV. */
+@media (min-width: 64rem) {
+  .home-section--about {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 5rem;
+  }
+
+  .home-section--about > h2 {
+    grid-column: 1 / -1;
+  }
+}
+
+.background {
+  padding: 0;
+  list-style: none;
+}
+
+.background > li {
+  display: grid;
+  gap: 0 1.5rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 40rem) {
+  .background > li {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -888,92 +1019,117 @@ app-result {
    -------------------------------------------------------------------------- */
 
 .question {
-  margin-top: 0.75rem;
-  padding: 0.15rem 0 0.15rem 1.1rem;
-  border-left: 3px solid var(--ink);
-  color: var(--ink);
+  max-width: 24em;
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.4rem);
-  line-height: 1.4;
-}
-
-.citation {
-  margin-top: 0.75rem;
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.1rem);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
 }
 
 .papers {
   display: grid;
-  gap: 0.5rem;
-}
-
-.impl > * + * {
+  gap: 0.6rem;
   margin-top: 0.75rem;
 }
 
-.impl > .entry__meta {
-  margin-top: 0.2rem;
+.papers li > a {
+  font-weight: 500;
+}
+
+.section--wide > .section__title {
+  margin-bottom: 1.5rem;
+}
+
+/* Each reimplementation: its folder number and status in the rail, the entry beside them. */
+.impl > * + * {
+  margin-top: 1rem;
 }
 
 .impl__head {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.25rem 1rem;
-}
-
-.impl .entry__title {
-  font-size: 1.3rem;
+  gap: 0.75rem;
 }
 
 .impl__num {
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+@media (min-width: 64rem) {
+  .impl > .impl__head {
+    display: block;
+    grid-column: 1 / 4;
+    grid-row: 1 / span 30;
+  }
+
+  .impl__num,
+  .impl__head .status {
+    display: block;
+  }
+
+  .impl__num {
+    margin-bottom: 0.6rem;
+    font-size: 3.5rem;
+    line-height: 0.75;
+  }
+
+  .impl > .impl__head + * {
+    margin-top: -0.2rem;
+  }
 }
 
 /* Architecture figures (the diagrams are drawn on white) */
-
 app-architecture-figure {
   display: block;
 }
 
 .figure {
-  margin-top: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.impl .figure {
+  margin-block: 1rem;
 }
 
 .figure__link {
   display: block;
-  padding: 0.6rem;
+  padding: clamp(0.6rem, 2vw, 1.5rem);
   border: 1px solid var(--rule);
   background: #ffffff;
 }
 
+.figure__link:hover {
+  border-color: var(--ink);
+}
+
+.figure__img {
+  margin-inline: auto;
+}
+
 .figure--portrait .figure__link {
-  max-width: 20rem;
+  max-width: 24rem;
 }
 
 .figure__caption {
-  margin-top: 0.6rem;
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.figure__credit {
-  margin-top: 0.3rem;
-  font-size: 0.85rem;
+  max-width: var(--measure);
+  margin-top: 0.75rem;
 }
 
 /* Tables */
-
-.table-figure {
-  margin-top: 1rem;
-}
-
 .table-figure figcaption {
-  margin-bottom: 0.5rem;
+  max-width: var(--measure);
+  margin-bottom: 1rem;
 }
 
 .table-wrap {
   overflow-x: auto;
+}
+
+.impl .table-wrap {
+  margin-top: 1.5rem;
 }
 
 .data-table {
@@ -984,23 +1140,23 @@ app-architecture-figure {
 
 .data-table th,
 .data-table td {
-  padding: 0.55rem 0.85rem 0.55rem 0;
+  padding: 0.7rem 1rem 0.7rem 0;
   border-bottom: 1px solid var(--rule);
+  font-weight: 400;
   text-align: left;
-  vertical-align: top;
+  vertical-align: baseline;
 }
 
 .data-table thead th {
   border-bottom-color: var(--ink);
-}
-
-.data-table tbody th {
-  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  vertical-align: bottom;
 }
 
 .data-table tr.is-highlight > * {
-  color: var(--ink);
-  font-weight: 700;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 @media (max-width: 47.99rem) {
@@ -1010,29 +1166,70 @@ app-architecture-figure {
 
   .data-table th,
   .data-table td {
-    padding: 0.5rem 0.4rem 0.5rem 0;
+    padding: 0.6rem 0.6rem 0.6rem 0;
   }
 
   .data-table thead th {
-    font-size: 0.68rem;
-    letter-spacing: 0;
+    font-size: 0.8125rem;
   }
 }
 
 /* --------------------------------------------------------------------------
-   Certifications and education
+   Certifications
    -------------------------------------------------------------------------- */
 
-.disclosure {
-  margin-top: 0.6rem;
+.entry--compact {
+  padding-block: 1.1rem 1.25rem;
 }
 
-/* A small chevron after the label instead of the browser's triangle: down when closed, up when open. */
+.entry--compact .entry__title {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+@media (min-width: 40rem) {
+  .entry--compact {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: var(--gap);
+  }
+
+  .entry--compact > * {
+    grid-column: auto;
+  }
+
+  .entry--compact > .entry__when {
+    grid-column: auto;
+    margin: 0.2rem 0 0;
+  }
+}
+
+/* "Verify certificate" floats so "Course notes" sits beside it and the notes open full width. */
+.cert-actions {
+  display: flow-root;
+  max-width: var(--measure);
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+}
+
+.cert-actions__verify {
+  float: left;
+  margin-right: 1.75rem;
+}
+
+.cert-actions .disclosure p {
+  clear: left;
+}
+
+.disclosure p {
+  max-width: var(--measure);
+}
+
+/* A small line chevron after the label instead of the browser's triangle. */
 .disclosure summary {
   display: inline-flex;
   align-items: center;
-  gap: 0.45em;
-  color: var(--link);
+  gap: 0.5em;
   cursor: pointer;
   list-style: none;
 }
@@ -1043,10 +1240,10 @@ app-architecture-figure {
 
 .disclosure summary::after {
   content: '';
-  width: 0.4em;
-  height: 0.4em;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
+  width: 0.42em;
+  height: 0.42em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
   transform: translateY(-0.15em) rotate(45deg);
 }
 
@@ -1058,92 +1255,62 @@ app-architecture-figure {
   margin-bottom: 0.4rem;
 }
 
-/* Certifications: one section per group (each specialization, then the other certificates),
-   with compact dated rows. */
-.page-head + .cert-group {
-  margin-top: 0;
-}
-
-/* Specialization headings link to the specialization; the underline marks the link, the colour
-   stays the heading ink so the three group headings match. */
-.cert-group .section__title a {
-  color: var(--ink);
-}
-
-.cert-group .section__title a:hover {
-  color: var(--accent);
-}
-
-.cert-group .entries {
-  margin-top: 1.25rem;
-}
-
-.entries > .entry--compact {
-  padding-block: 0.9rem;
-}
-
-.entry--compact .entry__title {
-  font-size: 1.15rem;
-  line-height: 1.3;
-}
-
-.entry--compact .entry__when {
-  padding-top: 0.05rem;
-}
-
-/* "Verify certificate" floats so "Course notes" sits beside it and the notes open full width. */
-.cert-actions {
-  display: flow-root;
-  margin-top: 0.35rem;
-}
-
-.cert-actions__verify {
-  float: left;
-  margin-right: 1.5rem;
-  font-weight: 600;
-}
-
-.cert-actions .disclosure {
-  margin-top: 0;
-}
-
-.cert-actions .disclosure p {
-  clear: left;
-}
-
 .back {
-  margin-top: 3rem;
+  margin-top: 4rem;
 }
 
 /* --------------------------------------------------------------------------
-   Motion: one short, staggered reveal of the page head on load, only when the
-   reader has not asked for reduced motion.
+   Motion. Everything here is off when the reader prefers reduced motion.
    -------------------------------------------------------------------------- */
 
-@keyframes rise {
+@keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(12px);
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+  /* The only entrance on Home: the opening fades in once. */
+  .intro__text {
+    animation: page-in 0.6s var(--ease) backwards;
   }
 
-  .reveal {
-    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 70ms);
+  a,
+  .row__figure,
+  .figure__link {
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      border-color 0.2s,
+      text-decoration-color 0.2s;
+  }
+
+  .row::after,
+  .row__title,
+  .row__arrow {
+    transition:
+      transform 0.5s var(--ease),
+      opacity 0.3s;
+  }
+
+  .disclosure summary::after {
+    transition: transform 0.25s var(--ease);
   }
 
   /* Set by scroll-effects.ts on blocks below the fold; .is-in is added as each one scrolls in. */
   .scroll-reveal {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
     transition:
-      opacity 0.6s ease-out,
-      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 0.7s ease-out,
+      transform 0.7s var(--ease);
   }
 
   .scroll-reveal.is-in {
@@ -1151,30 +1318,59 @@ app-architecture-figure {
     transform: none;
   }
 
-  .entry__when,
-  .entries > .entry .entry__title a {
-    transition: color 0.3s;
+  /* Each project row's hairline draws in from the left as the row arrives. */
+  .row.scroll-reveal::before {
+    transform: scaleX(0);
+    transition: transform 1.1s var(--ease);
+  }
+
+  .row.scroll-reveal.is-in::before {
+    transform: none;
+  }
+
+  /* Page transitions: the header holds still while the page under it cross-fades. */
+  .site-header {
+    view-transition-name: header;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out 0.16s ease-out both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 0.45s var(--ease) 0.1s both;
   }
 }
 
-/* The entry being read (the one crossing the middle of the screen) takes the accent colour. */
-.entries > .entry.is-current .entry__when {
-  color: var(--accent);
-  font-weight: 600;
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 64rem) {
+  .row:hover .row__title {
+    transform: translateX(0.6rem);
+  }
 }
 
-.entries > .entry:not(.entry--dated).is-current .entry__title a {
-  color: var(--accent);
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+@media print {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
-   Contact links with their icon (email envelope, GitHub and LinkedIn marks)
+   Line icons beside contact links
    -------------------------------------------------------------------------- */
 
 .with-icon {
   display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
+  align-items: baseline;
+  gap: 0.5em;
   max-width: 100%;
 }
 
@@ -1186,9 +1382,13 @@ app-architecture-figure {
 .contact-icon {
   display: inline-flex;
   flex: none;
-  font-size: 1.1em;
+  align-self: center;
 }
 
 .contact-icon svg {
-  fill: currentColor;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

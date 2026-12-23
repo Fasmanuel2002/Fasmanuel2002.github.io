@@ -21,19 +21,10 @@
       },
       "dateDisplay": "Oct 2026",
       "date": "2026-10",
-      "highlight": {
-        "value": "1st place in the ProFuturo challenges",
-        "note": "Hack4Edu 2026",
-        "parts": [
-          {
-            "text": "1st",
-            "figure": true
-          },
-          {
-            "text": " place in the ProFuturo challenges",
-            "figure": false
-          }
-        ]
+      "metric": {
+        "figure": "1st",
+        "label": "place in the ProFuturo challenges",
+        "note": "Hack4Edu 2026"
       },
       "technologies": [
         "Python",
@@ -63,27 +54,10 @@
       },
       "dateDisplay": "January 2026",
       "date": "2026-01",
-      "highlight": {
-        "value": "0.787 AUROC · 0.696 AUPRC",
-        "note": "TRACE (multi-task), average over the ATC, SAT and MAP tasks on the OTTO dataset",
-        "parts": [
-          {
-            "text": "0.787",
-            "figure": true
-          },
-          {
-            "text": " AUROC · ",
-            "figure": false
-          },
-          {
-            "text": "0.696",
-            "figure": true
-          },
-          {
-            "text": " AUPRC",
-            "figure": false
-          }
-        ]
+      "metric": {
+        "figure": "0.787",
+        "label": "AUROC, with 0.696 AUPRC",
+        "note": "TRACE (multi-task), average over the ATC, SAT and MAP tasks on the OTTO dataset"
       },
       "technologies": [
         "Python",
@@ -117,19 +91,10 @@
       },
       "dateDisplay": "July 2026",
       "date": "2026-07",
-      "highlight": {
-        "value": "Best model: Cox-nnet, C-index 0.8750",
-        "note": "819 patients raw, 519 after preprocessing",
-        "parts": [
-          {
-            "text": "Best model: Cox-nnet, C-index ",
-            "figure": false
-          },
-          {
-            "text": "0.8750",
-            "figure": true
-          }
-        ]
+      "metric": {
+        "figure": "0.8750",
+        "label": "C-index, best model Cox-nnet",
+        "note": "819 patients raw, 519 after preprocessing"
       },
       "technologies": [
         "Python",
@@ -159,19 +124,10 @@
       "context": null,
       "dateDisplay": null,
       "date": null,
-      "highlight": {
-        "value": "6 papers listed",
-        "note": "5 completed, 1 planned/in progress",
-        "parts": [
-          {
-            "text": "6",
-            "figure": true
-          },
-          {
-            "text": " papers listed",
-            "figure": false
-          }
-        ]
+      "metric": {
+        "figure": "6",
+        "label": "papers listed, 6 completed",
+        "note": null
       },
       "technologies": [
         "Python",

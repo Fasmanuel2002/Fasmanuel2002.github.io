@@ -1,7 +1,5 @@
 <a class="skip-link" [href]="skipHref()" (click)="skipToMain($event)">Skip to main content</a>
 
-<div class="scroll-progress" aria-hidden="true" [style.transform]="'scaleX(' + scroll.progress() + ')'"></div>
-
 <header class="site-header" (keydown.escape)="closeMenu(menuToggle)">
   <div class="wrap site-header__inner">
     <a class="wordmark" routerLink="/">{{ site.person.name }}</a>
@@ -18,7 +16,7 @@
         @if (menuOpen()) {
           <path d="M5 5l14 14M19 5L5 19" />
         } @else {
-          <path d="M3 6h18M3 12h18M3 18h18" />
+          <path d="M3 8.5h18M3 15.5h18" />
         }
       </svg>
     </button>
@@ -62,14 +60,8 @@
   <router-outlet />
 </main>
 
-<button type="button" class="to-top" [class.is-shown]="scroll.showTop()" aria-label="Back to top" (click)="toTop()">
-  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-    <path d="M12 19V5M5 12l7-7 7 7" />
-  </svg>
-</button>
-
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="wrap site-footer__inner">
     <ul class="site-footer__links">
       <li>
         <a class="with-icon" [href]="site.links.email.url"

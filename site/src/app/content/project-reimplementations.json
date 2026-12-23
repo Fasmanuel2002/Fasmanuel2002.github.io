@@ -50,6 +50,8 @@
         }
       ],
       "implementation": "PyTorch LSTM encoder-decoder baseline (weights initialized uniformly between -0.08 and 0.08, following the Seq2Seq paper) and a bidirectional-GRU encoder with additive (Bahdanau) attention, compared with BLEU and ROUGE.",
+      "architecture": null,
+      "training": null,
       "note": null,
       "dataset": "Synthetic dataset of 10,000 generated examples (create_dataset.py) that map natural-language reminders to structured task lists; the folder README says a synthetic dataset was used because no GPU was available.",
       "results": [
@@ -114,9 +116,11 @@
           "url": "https://arxiv.org/abs/1706.03762"
         }
       ],
-      "implementation": "Decoder-only, GPT-style Transformer language model (about 11 million parameters) with token and positional embeddings, causal masked multi-head self-attention, feed-forward layers, layer normalization and residual connections, trained for next-token prediction on a dataset of William Shakespeare's works on an NVIDIA L4 GPU, following Andrej Karpathy's 'Let's build GPT: from scratch' tutorial.",
+      "implementation": "Decoder-only, GPT-style Transformer language model (about 11 million parameters), following Andrej Karpathy's 'Let's build GPT: from scratch' tutorial.",
+      "architecture": "Token and positional embeddings, causal masked multi-head self-attention, feed-forward layers, layer normalization and residual connections.",
+      "training": "Next-token prediction on an NVIDIA L4 GPU.",
       "note": null,
-      "dataset": null,
+      "dataset": "William Shakespeare's works.",
       "results": [],
       "resultColumns": [
         "Value"
@@ -152,6 +156,8 @@
         }
       ],
       "implementation": "Fine-tunes a locally stored seBERT checkpoint (24-layer BERT encoder, hidden size 1024) with two binary heads, worth_automating and enough_information, on github-labels-annotated.csv using the Hugging Face Trainer.",
+      "architecture": null,
+      "training": null,
       "note": null,
       "dataset": null,
       "results": [],
@@ -190,7 +196,9 @@
           "url": "https://arxiv.org/abs/2010.11929"
         }
       ],
-      "implementation": "Encoder-only Vision Transformer in PyTorch: 16x16 patch embedding (224x224 images into 196 patches), learnable [CLS] token and position embeddings, pre-norm encoder blocks with multi-head self-attention and a GELU MLP; 12 layers, hidden size 384, MLP size 1536, 6 attention heads, about 21.5 million parameters; trained on an NVIDIA L4 GPU.",
+      "implementation": "Encoder-only Vision Transformer in PyTorch, about 21.5 million parameters.",
+      "architecture": "16x16 patch embedding (224x224 images into 196 patches), learnable [CLS] token and position embeddings, pre-norm encoder blocks with multi-head self-attention and a GELU MLP; 12 layers, hidden size 384, MLP size 1536, 6 attention heads.",
+      "training": "Trained on an NVIDIA L4 GPU.",
       "note": null,
       "dataset": "Trained from scratch on Imagenette2 (10 classes), then partially fine-tuned (last two Transformer blocks, final layer normalization and a new head; 3.75M of 21.5M parameters trainable) on a 525-class bird species dataset.",
       "results": [
@@ -242,7 +250,9 @@
           "url": "https://arxiv.org/abs/2106.11959"
         }
       ],
-      "implementation": "Encoder-only FT-Transformer in PyTorch (Section 3.3 of the paper): a Feature Tokenizer turns each column into its own token, with an nn.Embedding per categorical column and an nn.Linear per continuous column, and prepends a learnable [CLS] token. No positional encoding is used, because column order has no meaning. Pre-norm Transformer encoder blocks with multi-head self-attention and a GELU MLP follow, and a linear head on the final [CLS] state predicts whether a driver files an insurance claim next year. Two sizes were trained from scratch on an NVIDIA A100 GPU: about 25.37 million parameters (8 layers, hidden size 512, 8 heads) and about 1.4 million parameters (3 layers, hidden size 192, 3 heads), with AdamW, batch size 2048, weight decay 1e-4, cosine annealing, early stopping (patience 5) and binary cross-entropy with logits.",
+      "implementation": "Encoder-only FT-Transformer in PyTorch (Section 3.3 of the paper) that predicts whether a driver files an insurance claim next year.",
+      "architecture": "A Feature Tokenizer turns each column into its own token, with an nn.Embedding per categorical column and an nn.Linear per continuous column, and prepends a learnable [CLS] token. No positional encoding is used, because column order has no meaning. Pre-norm Transformer encoder blocks with multi-head self-attention and a GELU MLP follow, and a linear head reads the final [CLS] state.",
+      "training": "Two sizes trained from scratch on an NVIDIA A100 GPU: about 25.37 million parameters (8 layers, hidden size 512, 8 heads) and about 1.4 million parameters (3 layers, hidden size 192, 3 heads). AdamW, batch size 2048, weight decay 1e-4, cosine annealing, early stopping (patience 5) and binary cross-entropy with logits.",
       "note": null,
       "dataset": "Porto Seguro's Safe Driver Prediction (Kaggle competition). Missing values (-1) become NaN; an 80/10/10 train, validation and test split; categorical columns label-encoded with a reserved \"unknown\" category and continuous columns median-imputed, both fit on the training split only to avoid data leakage.",
       "results": [
@@ -329,9 +339,9 @@
       "number": "06",
       "name": "Switch Transformers (MoE)",
       "area": "Sparse Transformers / Scaling",
-      "status": "Planned/in progress",
-      "statusKey": "planned",
-      "folderUrl": null,
+      "status": "Completed",
+      "statusKey": "done",
+      "folderUrl": "https://github.com/Fasmanuel2002/Paper-Reimplementations/tree/main/06_Switch_Transformers_MOE",
       "papers": [
         {
           "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
@@ -345,15 +355,92 @@
           "url": "https://arxiv.org/abs/2101.03961"
         }
       ],
-      "implementation": null,
-      "note": "The repository has no folder for this paper yet.",
-      "dataset": null,
-      "results": [],
-      "resultColumns": [
-        "Value"
+      "implementation": "From-scratch PyTorch reimplementation of the Switch layer, a top-1 Mixture of Experts, on top of a small T5-style encoder-decoder Transformer. Three models were pretrained with the same compute per token: a dense baseline (48.8M parameters) and Switch Transformers with 4 experts (86.5M) and 16 experts (237.5M).",
+      "architecture": "6 encoder and 6 decoder layers, hidden size 512, feed-forward size 2048, 8 attention heads, pre-norm with RMSNorm, and learned absolute position embeddings. In every other block the feed-forward network becomes a Switch layer: a router sends each token to a single expert and scales the expert's output by the router probability. Expert capacity factor 1.25 in training and 2.0 in evaluation, with a load-balancing loss (α = 0.01).",
+      "training": "50,000 steps on one NVIDIA A100 80 GB GPU with AdamW, batch size 128, weight decay 0.01, dropout 0.1, and a learning rate of 3e-4 with 1,000 warmup steps and cosine decay. The router runs in float32 and the rest of the model in bfloat16.",
+      "note": null,
+      "dataset": "The realnewslike subset of C4 (Colossal Clean Crawled Corpus): 13,799,838 training, 6,931 validation and 6,932 test documents, in sequences of 512 tokens. The objective is T5 span corruption: 15% of the tokens are hidden in spans with a mean length of 3, and the model generates them. BPE tokenizer with a vocabulary of 8,192.",
+      "results": [
+        {
+          "metric": "Parameters",
+          "values": [
+            "48.8M",
+            "86.5M",
+            "237.5M"
+          ]
+        },
+        {
+          "metric": "Validation loss",
+          "values": [
+            "2.451",
+            "2.425",
+            "2.363"
+          ]
+        },
+        {
+          "metric": "Validation perplexity",
+          "values": [
+            "11.60",
+            "11.30",
+            "10.62"
+          ]
+        },
+        {
+          "metric": "Steps to reach the dense model's quality",
+          "values": [
+            "49k",
+            "41k",
+            "34k"
+          ]
+        },
+        {
+          "metric": "Hours to reach the dense model's quality",
+          "values": [
+            "6.54",
+            "6.46",
+            "6.43"
+          ]
+        },
+        {
+          "metric": "Total training time (hours)",
+          "values": [
+            "6.54",
+            "7.88",
+            "9.47"
+          ]
+        },
+        {
+          "metric": "Training speed (examples per second)",
+          "values": [
+            "266",
+            "226",
+            "188"
+          ]
+        },
+        {
+          "metric": "Hidden words recovered exactly (300 test passages)",
+          "values": [
+            "Not reported",
+            "5.3%",
+            "11.2%"
+          ]
+        }
       ],
-      "caveat": null,
-      "figure": null
+      "resultColumns": [
+        "T5 dense",
+        "Switch, 4 experts",
+        "Switch, 16 experts"
+      ],
+      "caveat": "With 16 experts the model matches the dense model's final quality in 1.44 times fewer steps. On a single GPU the saving in steps is not a saving in time, because the experts are computed one by one in a loop. The models and the data are much smaller than the paper's, and only pretraining was done, so the numbers are not comparable with published results.",
+      "figure": {
+        "src": "/images/figures/switch-transformer-overview.webp",
+        "width": 1200,
+        "height": 602,
+        "orientation": "landscape",
+        "alt": "Switch Transformer encoder block: after self-attention, a router assigns each token to one of four feed-forward experts and multiplies that expert's output by the router probability. The first token goes to FFN 2 with p = 0.65 and the second to FFN 1 with p = 0.8.",
+        "caption": "Switch Transformer encoder block, with the Switch layer in light blue.",
+        "credit": "Figure 2 of Fedus et al. (2021), \"Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity\", arXiv:2101.03961."
+      }
     }
   ],
   "technologies": [
@@ -361,19 +448,10 @@
     "PyTorch",
     "Jupyter"
   ],
-  "highlight": {
-    "value": "6 papers listed",
-    "note": "5 completed, 1 planned/in progress",
-    "parts": [
-      {
-        "text": "6",
-        "figure": true
-      },
-      {
-        "text": " papers listed",
-        "figure": false
-      }
-    ]
+  "metric": {
+    "figure": "6",
+    "label": "papers listed, 6 completed",
+    "note": null
   },
   "jsonLd": {
     "@context": "https://schema.org",

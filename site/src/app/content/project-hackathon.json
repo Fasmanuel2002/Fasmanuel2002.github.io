@@ -80,19 +80,10 @@
     "Caddy",
     "uv"
   ],
-  "highlight": {
-    "value": "1st place in the ProFuturo challenges",
-    "note": "Hack4Edu 2026",
-    "parts": [
-      {
-        "text": "1st",
-        "figure": true
-      },
-      {
-        "text": " place in the ProFuturo challenges",
-        "figure": false
-      }
-    ]
+  "metric": {
+    "figure": "1st",
+    "label": "place in the ProFuturo challenges",
+    "note": "Hack4Edu 2026"
   },
   "jsonLd": {
     "@context": "https://schema.org",
