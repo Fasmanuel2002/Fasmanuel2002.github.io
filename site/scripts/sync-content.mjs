@@ -701,6 +701,11 @@ const [, currentGroup, currentUniversity] = current.organization.match(/^(\S+) R
 expect(currentGroup && currentUniversity, 'the intro expects "<name> Research Group (<university>)" as the current organization');
 const currentRole = `${current.title.toLowerCase()} at ${currentGroup}, ${currentUniversity}`;
 
+// JSON-LD and llms.txt: the current role plus the fields named in the CV summary, in plain words.
+const fields = person.summary.text.match(/specialising in (.+?)\./)?.[1];
+expect(fields, 'the person description expects "specialising in …" in the CV summary');
+const personDescription = `${person.name} is a ${currentRole}. Fields: ${fields}.`;
+
 const pages = {
   home: {
     path: '/',
@@ -716,7 +721,7 @@ const pages = {
     path: '/projects',
     title: `Projects — ${person.name}`,
     description:
-      'Hack4Edu 2026 winning RAG tutor, a PyTorch TRACE reimplementation, a cancer survival thesis on TCGA RNA-seq data, and PyTorch paper reimplementations.',
+      'An offline AI tutor for classrooms, a PyTorch TRACE reimplementation, a cancer survival thesis on TCGA RNA-seq data, and papers implemented in PyTorch.',
   },
   certifications: {
     path: '/certifications',
@@ -738,7 +743,7 @@ const pages = {
 expect(standalone[0].id === 'cert-genai-llm', 'certifications description assumes the newest standalone certificate is GenAI');
 expect(thesisSource.data.dataset.includes('TCGA breast cancer RNA-seq'), 'thesis wording assumes TCGA breast cancer RNA-seq data');
 expect(traceSource.description_points[0].text.includes('PyTorch'), 'TRACE wording assumes a PyTorch reimplementation');
-expect(reimplSource.summary.startsWith('PyTorch reimplementations'), 'reimplementations wording assumes PyTorch');
+expect(reimplSource.summary.includes('implemented in PyTorch'), 'reimplementations wording assumes PyTorch');
 expect(hslu.program === 'Visiting Exchange Student, Computer Science', 'education wording assumes the HSLU exchange program');
 expect(upsa.dates_display.endsWith('May 2027 (expected)'), 'education wording assumes May 2027 (expected)');
 
@@ -790,7 +795,7 @@ const ledes = {
   experience: `Four positions since ${rangeStart(oldestRole.dates_display)}: three machine learning research roles in ${listJoin(researchCountries)}, and one machine learning and backend engineering role at ${otherRoles[0].organization}.`,
   skills: 'Programming languages, machine learning libraries, engineering tools and methods, plus spoken languages.',
   projects:
-    "Four featured projects, each with its own page and a public GitHub repository: Twins for Change, an offline Yorùbá–English AI tutor that won first place in the ProFuturo challenges at Hack4Edu 2026, a PyTorch reimplementation of the TRACE clickstream model (HSLU), a bachelor's thesis on cancer survival analysis (UPSA), and PyTorch reimplementations of machine learning papers.",
+    "Four projects, each with its own page and public code: an offline AI tutor for bilingual classrooms, a reimplementation of the TRACE clickstream model, a bachelor's thesis on cancer survival analysis, and machine learning papers in PyTorch.",
   projectsMore: `Other public repositories are on ${person.name}'s GitHub profile.`,
   certifications: `Twelve course certificates dated ${certDates[0].date_display} to ${certDates.at(-1).date_display}, issued by ${listJoin(issuers)}. Eight of the DeepLearning.AI courses make up two Coursera specializations.`,
   education: `A dual bachelor's degree at the ${upsa.institution}, ${rangeEnd(upsa.dates_display).replace(/^(.*) \(expected\)$/, 'expected $1')}, and a visiting exchange in computer science at the ${hslu.institution}.`,
@@ -862,7 +867,7 @@ const personJsonLd = {
   url: `${siteUrl}/`,
   image: abs(photo.src),
   jobTitle: current.title,
-  description: person.summary.text,
+  description: personDescription,
   email: contact.email.url,
   address: { '@type': 'PostalAddress', addressLocality: locality, addressCountry: country },
   worksFor: {
@@ -1081,7 +1086,7 @@ const implementationLine = (item) => {
 
 const llms = `# ${person.name}
 
-> ${person.summary.text}
+> ${personDescription}
 
 - Name: ${person.name} (full name: ${person.alternate_name})
 - Location: ${person.location} (${openTo})

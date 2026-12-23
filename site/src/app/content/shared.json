@@ -21,7 +21,7 @@
     "projects": {
       "path": "/projects",
       "title": "Projects — Manuel Fas",
-      "description": "Hack4Edu 2026 winning RAG tutor, a PyTorch TRACE reimplementation, a cancer survival thesis on TCGA RNA-seq data, and PyTorch paper reimplementations.",
+      "description": "An offline AI tutor for classrooms, a PyTorch TRACE reimplementation, a cancer survival thesis on TCGA RNA-seq data, and papers implemented in PyTorch.",
       "url": "https://fasmanuel2002.github.io/projects/"
     },
     "certifications": {
@@ -39,7 +39,7 @@
     "contact": {
       "path": "/contact",
       "title": "Contact — Manuel Fas",
-      "description": "Contact Manuel Fas, machine learning researcher and engineer in Salamanca, Spain, by email (manuelfasruiz@gmail.com), GitHub or LinkedIn.",
+      "description": "Contact Manuel Fas, junior machine learning researcher in Salamanca, Spain, by email (manuelfasruiz@gmail.com), GitHub or LinkedIn.",
       "url": "https://fasmanuel2002.github.io/contact/"
     }
   },
@@ -76,7 +76,7 @@
   "person": {
     "name": "Manuel Fas",
     "alternateName": "Manuel Fas Ruiz",
-    "headline": "Machine learning researcher and engineer",
+    "headline": "Junior machine learning researcher",
     "location": "Salamanca, Spain",
     "spokenLanguages": [
       {
@@ -100,7 +100,7 @@
     "src": "/images/og-card.png",
     "width": 1200,
     "height": 630,
-    "alt": "Manuel Fas: Machine learning researcher and engineer, Salamanca, Spain"
+    "alt": "Manuel Fas: Junior machine learning researcher, Salamanca, Spain"
   },
   "links": {
     "email": {

@@ -27,16 +27,13 @@ The site loads nothing from third-party servers: no CDN, web-font service, analy
 
 | Asset | Source and licence | Served at | Size | Justification |
 |---|---|---|---|---|
-| Andada Pro (variable, weight 400–840) and Alegreya Sans (400 and 500) | Huerta Tipográfica / Google Fonts, SIL Open Font License 1.1. Latin files from `@fontsource-variable/andada-pro` and `@fontsource/alegreya-sans`. | `/fonts/andada-pro-latin-var.woff2`, `/fonts/alegreya-sans-latin-400.woff2`, `/fonts/alegreya-sans-latin-500.woff2` | 35 + 24 + 24 KB | New pairing, on Home only until the author approves it. It then replaces the next two rows on every page. |
-| Ibarra Real Nova (variable font: weight 400–600) | Octavio Pardo and José María Ribagorda / Google Fonts, SIL Open Font License 1.1, no Reserved Font Name. Subset to Latin. | `/fonts/ibarra-real-nova-latin-var.woff2` | 23 KB | Display font for headlines and result figures. A revival of the type cut for the Real Academia Española's 1780 *Don Quixote*: a Spanish serif for a researcher in Salamanca. |
-| Schibsted Grotesk (variable font: weight 400–700) | Bakken & Bæck / Google Fonts, SIL Open Font License 1.1, no Reserved Font Name. Subset to Latin. | `/fonts/schibsted-grotesk-latin-var.woff2` | 38 KB | Text font: a clean sans, clearly distinct from the serif and legible at small sizes. |
-| **Unused since 2026-12-23:** Newsreader and Atkinson Hyperlegible Next | SIL Open Font License 1.1 | `/fonts/newsreader-latin-var.woff2`, `/fonts/atkinson-hyperlegible-next-latin-var.woff2` and their two `OFL-*.txt` files | 104 KB | No page loads them. They can be deleted once the author agrees. |
+| Andada Pro (variable, weight 400–840) and Alegreya Sans (400 and 500) | Huerta Tipográfica / Google Fonts, SIL Open Font License 1.1. Latin files from `@fontsource-variable/andada-pro` and `@fontsource/alegreya-sans`. | `/fonts/andada-pro-latin-var.woff2`, `/fonts/alegreya-sans-latin-400.woff2`, `/fonts/alegreya-sans-latin-500.woff2` | 35 + 24 + 24 KB | The site's two fonts on every page: a warm serif for headings and a humanist sans for text and figures, drawn by the same foundry. |
 | Font licences | Copies of the OFL texts | `/fonts/OFL-*.txt` | 18 KB | The OFL requires the licence to travel with redistributed font files. |
 | Profile photo | `source/profile_picture/linkedin_alejada_natural.png` (author's own, replaced 2026-11-16; metadata stripped on conversion) | `/images/linkedin_alejada_natural.jpg`, `/images/linkedin_alejada_natural.webp` (renamed from profile.* on 2026-11-16 so browsers do not show the cached old photo) | 38 KB JPEG, 16 KB WebP | Required by the brief. Resized to 800×800 (400×400 until 2026-12-23, which looked soft at the new size) with ImageMagick (JPEG quality 82); the WebP was generated locally at quality 80, with the JPEG as fallback. It is shown in the home hero, above the fold at every width, loaded eagerly with `fetchpriority="high"` (it is the mobile LCP element), and it is the JSON-LD `Person` image. Shown in its original colours, with no filter. Since 2026-10-21 the Open Graph image is the share card below. |
 | Share card (Open Graph image) | Made for this site on 2026-10-21 and redesigned on 2026-12-23, from `site/scripts/og-card.html` (committed source): name, headline, location and domain from data.json, the profile photo, the two fonts above and the site palette. Rendered with the local Chrome; the command is in the root `README.md`. | `/images/og-card.png` (1200×630) | 83 KB | Link previews on LinkedIn, X, Slack and similar. The 400×400 headshot was too small for `summary_large_image` cards. `npm run build` fails if the card's text no longer matches data.json or the PNG is not 1200×630. |
 | Research PDFs | `source/papers/TRACEPAPER_Report.pdf`, `source/papers/TFG_ManuelFasRuiz.pdf` (byte-identical copies) | `/papers/TRACEPAPER_Report.pdf`, `/papers/TFG_ManuelFasRuiz.pdf` | 1.3 MB, 5.5 MB | Author decision NR-15: host both PDFs at these paths. The thesis is hosted as-is, also by author decision. |
 | Employer logos (BISITE, AIR Institute, HSLU, Wembley Studios) | Logos supplied by the author (`source/logos/`, recorded in data.json `experience[].logo`) | `/images/logos/*.webp` (160 px wide) | 1–3 KB each | Shown decoratively (empty alt, `aria-hidden`) as small grayscale marks beside each role on /experience; the organization name is the link to `organization_url`. |
-| Site icon | None at the moment. The MF monogram was removed on 2026-12-23 at the author's request; four replacements wait for a choice in `docs/logo-options/`. | none | none | |
+| Site icon (the hill) | Drawn for this site; chosen by the author on 2026-12-23 from `docs/logo-options/`. One path, also inline in `app.html`, `404.html` and `og-card.html`. | `/favicon.svg` (lighter in dark mode), `/favicon.ico` (16, 32, 48 px), `/apple-touch-icon.png` (180 px) | under 20 KB | Browser tab, home screen and header mark. |
 | GitHub and LinkedIn line icons | Feather icons, MIT licence (two SVG paths, inline in `contact-icon.ts` and `404.html`). The email and download icons were drawn for this site. | inline | under 1 KB | One line style for every icon. |
 | TRACE architecture figure | `data/figures/trace-architecture.png`. Credit (shown under the figure): "Figure 4 of the author's TRACE report, adapted from Black et al. (2024), arXiv:2409.12972." | `/images/figures/trace-architecture.webp` (677×449) | 28 KB (PNG 88 KB) | Author request. White margins trimmed, WebP at quality 90. |
 | GPT decoder-only figure (#02) | `data/figures/gpt-decoder-only.png`. Credit: "Adapted from Figure 1 of Vaswani et al. (2017), \"Attention Is All You Need\", arXiv:1706.03762." | `/images/figures/gpt-decoder-only.webp` (800×1126) | 39 KB (PNG 520 KB) | Author request. Converted from Generic RGB to sRGB, resized to 800 px wide, WebP at quality 90. |
@@ -639,15 +636,18 @@ Open for the author: **NR-26** (data.json). The first place comes only from your
 
 Author request, on branch `redesign-editorial`. Same pages, URLs, facts, links and CV download.
 
-**First round.** Still on every page except Home. Salamanca's sandstone walls and the *vítores* painted on them in almagre (red ochre) to celebrate doctorates. Paper `#faf8f2`, ink `#141413`, sandstone `#e9dfcb` and one accent, almagre `#96281b`. The dark theme uses the same roles. Hairlines instead of boxes, and one 12-column grid: a 3-column rail for results, dates and section titles, and 9 columns for content.
+**Final design (all pages).** The author chose the olive palette and the hill logo on 2026-12-23. The tokens are in `:root` in `styles.css`; the dark theme uses the same roles.
+- Fonts: Andada Pro and Alegreya Sans, both preloaded. One 66rem frame and one 12-column grid: a 3-column rail for dates and section titles, 9 columns for content.
+- Home has three parts: the opening (name, one sentence, links, photo), Projects and About. The facts that left Home are on Experience, Education, Certifications, Contact and the project pages.
+- Projects, on Home and on `/projects`, are ruled like a results table in a paper: heavy rules outside, hairlines inside, the result in its own column.
+- The profile photo is a circle again, on Home and on the share card.
+- Removed at the author's request: the span corruption effect, the MF monogram, the grayscale photo and the slogan.
 
-**Second round, Home only (2026-12-23, waiting for the author).** The span corruption effect, the MF monogram, the grayscale photo and the slogan were removed at the author's request.
-- Home has three parts: the opening (name, one sentence, links, photo), Projects and About. At a glance, the counters and Recent activity are gone; their facts are on Experience, Education, Certifications, Contact and the project pages.
-- Projects are ruled like a results table in a paper: heavy rules outside, hairlines inside, the result in its own column.
-- Palette (olive is in the code; ochre and terracotta are in `docs/home-options/`) and fonts apply to Home only, through `html:root:has(app-home)` in `styles.css`. After approval those tokens move to `:root`.
-- Font preloads are off while two font pairings coexist.
+**Copy.** `person.headline` is now "Junior machine learning researcher" (share card, Contact description) and Paper-Reimplementations has a plainer summary; both are author decisions recorded in `data.json`. JSON-LD and `llms.txt` use the current role and fields instead of the CV summary. Three Experience bullets drop "state-of-the-art", "high-throughput" and "the most promising" (author approval 2026-12-23); the CV PDF is unchanged.
 
-**Motion.** Page cross-fades and one fade on the Home opening. The other pages still have one reveal per block and the row hovers. `prefers-reduced-motion` turns all of it off, and nothing is hidden without JavaScript.
+**Speed.** Menu clicks used to wait for the next page's code (300–480 ms on the live site) and then for a fade of about 550 ms. `withPreloading(PreloadAllModules)` in `app.config.ts` now fetches the other pages' code after the first page loads, and the page fades are gone, so a new page appears within 60 ms of a click. The cost is about one Lighthouse point on mobile.
+
+**Motion.** No entrance or page animations. Only link colours, the menu underline, the phone menu and the "Course notes" arrow move, and `prefers-reduced-motion` turns those off.
 
 **Projects on Home.** This reverses the decision of 2026-10-19 recorded in `CLAUDE.md`, which has not been edited.
 
@@ -655,22 +655,21 @@ Author request, on branch `redesign-editorial`. Same pages, URLs, facts, links a
 
 **Fonts and layout shift.** The build leaves `@font-face` out of the CSS it inlines, so the font rules are in `src/index.html`, with fallbacks scaled to the web fonts' width. Keep them there: without them, Home on mobile scored 82 with a layout shift of 0.30.
 
-**Checks (first round, installed Chrome).** Second round: 0 axe violations, overflow or console errors on all pages; Lighthouse on Home 96 mobile and 100 desktop, 100 in the other categories.
+**Checks (final design, installed Chrome).**
 
 | Check | Result |
 |---|---|
 | axe-core, 10 routes and the 404 page, 375 and 1280 px, light and dark | 0 violations |
 | Horizontal overflow at 320, 360, 375, 768, 1024, 1280, 1440 and 1920 px | None |
 | Console errors, failed requests, heading order, one h1 | Clean |
-| 36 internal links and anchors | All work |
-| 44 external links | 40 return 200. Three LinkedIn profiles block automated requests (999). `https://www.twinsforchange.com/` timed out on 2026-12-23. |
-| Lighthouse, 10 routes | Mobile performance 98–99, desktop 100. Accessibility, best practices and SEO 100 everywhere. Routes that already scored 98 or more were measured before the font fix. |
+| 34 internal links and anchors | All work |
+| 44 external links | Checked in the first round and unchanged since: 40 return 200. Three LinkedIn profiles block automated requests (999). `https://www.twinsforchange.com/` timed out on 2026-12-23. |
+| Lighthouse, 10 routes on mobile; Home and Projects on desktop | Mobile performance typically 95–99 (single runs on a busy machine go lower), desktop 100. Accessibility, best practices and SEO 100. Layout shift 0. |
 | Keyboard, reduced motion, no JavaScript, Back button position | Pass |
 
 Not checked: real devices, Safari, Firefox and screen readers. On Android the scaled fallback fonts are not installed, so a small shift on a slow first visit is possible.
 
 ### For the author
-- Delete the unused Newsreader and Atkinson files in `site/public/fonts/`?
 - Update the "No featured projects section" line in `CLAUDE.md`?
 - `twinsforchange.com` did not answer. Is the server up?
 - Switch Transformers repository: there are no training logs, checkpoints or span-filling script, so the results rest on the README and its results image. The README has no span-filling score for the dense model (shown as "Not reported"). `expert_dropout: 0.0` in the config is not used (the code applies 0.1). The README says every weight uses the truncated normal, but embeddings use N(0, 0.02). It does not credit the figure to the paper.

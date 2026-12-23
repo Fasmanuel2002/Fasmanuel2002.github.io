@@ -49,8 +49,8 @@
       "supervisor": "Stephany Nieves Uribe",
       "supervisorUrl": "https://www.linkedin.com/in/stephanynievesuribe/",
       "highlights": [
-        "Investigated NLP methodologies and Transformer-based large language models to advance the SOFIA scientific initiative, surveying the literature and prototyping the most promising approaches.",
-        "Reconstructed state-of-the-art deep learning architectures from academic papers into functional, documented PyTorch codebases, validating each reproduction against reported results."
+        "Investigated NLP methodologies and Transformer-based large language models to advance the SOFIA scientific initiative, surveying the literature and prototyping selected approaches.",
+        "Reconstructed deep learning architectures from academic papers into functional, documented PyTorch codebases, validating each reproduction against reported results."
       ],
       "technologies": [
         "PyTorch"
@@ -120,7 +120,7 @@
       "supervisorUrl": "https://www.linkedin.com/in/ernestofc/",
       "highlights": [
         "Deployed machine learning models into production on Microsoft Azure, exposing them as serving endpoints for application consumption.",
-        "Engineered high-throughput backend microservices in C# (.NET Core) integrating those ML endpoints into existing application workflows."
+        "Built backend microservices in C# (.NET Core) integrating those ML endpoints into existing application workflows."
       ],
       "technologies": [
         "Microsoft Azure",

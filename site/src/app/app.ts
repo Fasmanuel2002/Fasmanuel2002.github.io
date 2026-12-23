@@ -13,7 +13,6 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter, map } from 'rxjs';
 import { ContactIcon } from './contact-icon';
 import { SITE } from './content/content';
-import { ScrollEffects } from './scroll-effects';
 
 @Component({
   selector: 'app-root',
@@ -43,8 +42,6 @@ export class App {
 
   private readonly document = inject(DOCUMENT);
 
-  private readonly scroll = inject(ScrollEffects);
-
   /** True when the dark theme is in effect: the saved choice, otherwise the system setting. */
   protected readonly darkTheme = signal(false);
 
@@ -53,7 +50,6 @@ export class App {
     const viewport = inject(ViewportScroller);
     afterNextRender(() => {
       viewport.setOffset(() => [0, (this.document.querySelector('header')?.offsetHeight ?? 0) + 24]);
-      this.scroll.start();
       this.followTheme();
     });
   }

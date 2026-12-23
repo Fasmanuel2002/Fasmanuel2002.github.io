@@ -1,5 +1,5 @@
 {
-  "lede": "Four featured projects, each with its own page and a public GitHub repository: Twins for Change, an offline Yorùbá–English AI tutor that won first place in the ProFuturo challenges at Hack4Edu 2026, a PyTorch reimplementation of the TRACE clickstream model (HSLU), a bachelor's thesis on cancer survival analysis (UPSA), and PyTorch reimplementations of machine learning papers.",
+  "lede": "Four projects, each with its own page and public code: an offline AI tutor for bilingual classrooms, a reimplementation of the TRACE clickstream model, a bachelor's thesis on cancer survival analysis, and machine learning papers in PyTorch.",
   "moreLede": "Other public repositories are on Manuel Fas's GitHub profile.",
   "githubProfile": {
     "label": "More projects on GitHub",
@@ -119,7 +119,7 @@
       "path": "/projects/paper-reimplementations",
       "rank": 4,
       "title": "Paper-Reimplementations",
-      "summary": "PyTorch reimplementations of baseline and state-of-the-art machine learning and AI models.",
+      "summary": "Machine learning papers I implemented in PyTorch to understand how they work.",
       "role": "Author",
       "context": null,
       "dateDisplay": null,

@@ -117,8 +117,8 @@
       "author decision 2026-10-18 (relayed by coordinator) (NR-17)"
     ],
     "name_review": "NR-17",
-    "headline": "Machine learning researcher and engineer",
-    "headline_source": "source/cv_Manuel_final.pdf, page 1, Summary (opening phrase, verbatim)",
+    "headline": "Junior machine learning researcher",
+    "headline_source": "author decision 2026-12-23: calmer wording than the CV summary ('Machine learning researcher and engineer'), matching the current job title",
     "location": "Salamanca, Spain",
     "location_source": [
       "source/cv_Manuel_final.pdf (header)",
@@ -279,10 +279,11 @@
       "supervisor_url": "https://www.linkedin.com/in/stephanynievesuribe/",
       "supervisor_source": "author request 2026-10-20 (direct): name and LinkedIn URL",
       "highlights": [
-        "Investigated NLP methodologies and Transformer-based large language models to advance the SOFIA scientific initiative, surveying the literature and prototyping the most promising approaches.",
-        "Reconstructed state-of-the-art deep learning architectures from academic papers into functional, documented PyTorch codebases, validating each reproduction against reported results."
+        "Investigated NLP methodologies and Transformer-based large language models to advance the SOFIA scientific initiative, surveying the literature and prototyping selected approaches.",
+        "Reconstructed deep learning architectures from academic papers into functional, documented PyTorch codebases, validating each reproduction against reported results."
       ],
-      "highlights_verbatim": true,
+      "highlights_verbatim": false,
+      "highlights_note": "CV wording softened by the author on 2026-12-23; facts unchanged",
       "technologies_mentioned": [
         "PyTorch"
       ],
@@ -354,9 +355,10 @@
       "supervisor_source": "author request 2026-10-20 (direct): name and LinkedIn URL",
       "highlights": [
         "Deployed machine learning models into production on Microsoft Azure, exposing them as serving endpoints for application consumption.",
-        "Engineered high-throughput backend microservices in C# (.NET Core) integrating those ML endpoints into existing application workflows."
+        "Built backend microservices in C# (.NET Core) integrating those ML endpoints into existing application workflows."
       ],
-      "highlights_verbatim": true,
+      "highlights_verbatim": false,
+      "highlights_note": "CV wording softened by the author on 2026-12-23; facts unchanged",
       "technologies_mentioned": [
         "Microsoft Azure",
         "C#",
@@ -1023,8 +1025,8 @@
         "featured_rank": 4,
         "title": "Paper-Reimplementations",
         "title_source": "source/projects.md (project 3 heading); GitHub repository name",
-        "summary": "PyTorch reimplementations of baseline and state-of-the-art machine learning and AI models.",
-        "summary_source": "source/projects.md (project 3, one-line summary)",
+        "summary": "Machine learning papers I implemented in PyTorch to understand how they work.",
+        "summary_source": "author decision 2026-12-23: calmer wording than source/projects.md (project 3, one-line summary)",
         "role": "Author",
         "role_source": "source/projects.md (project 3)",
         "public_link": "https://github.com/Fasmanuel2002/Paper-Reimplementations",

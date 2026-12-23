@@ -32,6 +32,9 @@
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   margin-right: auto;
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -39,6 +42,10 @@
   letter-spacing: -0.015em;
   line-height: 1;
   text-decoration: none;
+}
+
+.wordmark svg {
+  fill: var(--accent);
 }
 
 .site-nav__list {
@@ -54,7 +61,7 @@
   position: relative;
   display: inline-block;
   padding-block: 0.5rem;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   text-decoration: none;
 }
 
@@ -191,7 +198,7 @@
 
 @media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
   :host-context(.js) .site-nav.is-open {
-    animation: menu-in 0.35s var(--ease);
+    animation: menu-in 0.15s var(--ease);
   }
 }
 
@@ -205,7 +212,7 @@
 .site-footer {
   margin-top: clamp(5rem, 11vw, 9rem);
   padding-bottom: 2.5rem;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
 }
 
 .site-footer__inner {

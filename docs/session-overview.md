@@ -65,10 +65,10 @@ Read this first when you continue. `CLAUDE.md` is still the project authority; `
 
 ## Done on 2026-12-23
 - Full redesign on branch `redesign-editorial`, and #06 Switch Transformers completed (6 of 6 papers). Details, checks and open questions: `docs/build-summary.md`, "Redesign (2026-12-23)".
-- Committed and pushed to `redesign-editorial`. Not merged into `main`, so not deployed.
+- The author merged the first part into `main` (pull request #1), so it is live. The olive design and the hill logo on all pages came after that merge, on the branch `redesign-editorial`.
 
 ## Next session: start here
-0. Home is in its second round. The author must choose a palette (`docs/home-options/`) and a logo (`docs/logo-options/`). Then: apply the new design and calmer copy to the other pages, add the icon files, redo the share card, restore font preloads. Commit, merge and deploy only with approval.
+0. Read `docs/progress.md` for the current status and open questions.
 1. Check the 4 LinkedIn links and the cBioPortal link by hand in a browser (automated checks are blocked).
 2. Decide the low items in `docs/build-summary.md`, "Remaining issues for the author".
 

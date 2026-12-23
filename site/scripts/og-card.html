@@ -10,14 +10,13 @@
   -->
   <style>
     @font-face {
-      font-family: 'Ibarra Real Nova';
-      src: url('../public/fonts/ibarra-real-nova-latin-var.woff2') format('woff2');
-      font-weight: 400 600;
+      font-family: 'Andada Pro';
+      src: url('../public/fonts/andada-pro-latin-var.woff2') format('woff2');
+      font-weight: 400 840;
     }
     @font-face {
-      font-family: 'Schibsted Grotesk';
-      src: url('../public/fonts/schibsted-grotesk-latin-var.woff2') format('woff2');
-      font-weight: 400 700;
+      font-family: 'Alegreya Sans';
+      src: url('../public/fonts/alegreya-sans-latin-400.woff2') format('woff2');
     }
     body {
       position: relative;
@@ -25,48 +24,53 @@
       height: 630px;
       margin: 0;
       overflow: hidden;
-      background: #faf8f2;
-      color: #141413;
-      font: 32px/1.35 'Schibsted Grotesk', sans-serif;
+      background: #f4f2e7;
+      color: #2d2c20;
+      font: 34px/1.35 'Alegreya Sans', sans-serif;
+      font-variant-numeric: lining-nums;
+    }
+    .mark {
+      position: absolute;
+      top: 72px;
+      left: 72px;
+      fill: #58602a;
     }
     .photo {
       position: absolute;
-      top: 64px;
+      top: 72px;
       right: 72px;
-      width: 264px;
-      height: 264px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+    }
+    .text {
+      position: absolute;
+      bottom: 64px;
+      left: 72px;
     }
     h1 {
-      position: absolute;
-      bottom: 164px;
-      left: 66px;
-      margin: 0;
-      font: 500 160px/0.9 'Ibarra Real Nova', serif;
-      letter-spacing: -0.035em;
+      margin: 0 0 24px;
+      font: 500 116px/1 'Andada Pro', serif;
+      letter-spacing: -0.015em;
       white-space: nowrap;
     }
-    .foot {
+    span {
+      color: #646150;
+    }
+    .host {
       position: absolute;
       right: 72px;
-      bottom: 56px;
-      left: 72px;
-      display: flex;
-      justify-content: space-between;
-      padding-top: 24px;
-      border-top: 2px solid #141413;
-      font-size: 28px;
-    }
-    .foot span {
-      color: #5c5850;
+      bottom: 64px;
     }
   </style>
 </head>
 <body>
+  <svg class="mark" viewBox="0 0 64 64" width="96" height="96"><path d="M1 55C15 51 18 11 31 11c12 0 18 36 32 44z"/></svg>
   <img class="photo" src="../public/images/linkedin_alejada_natural.jpg" width="800" height="800" alt="">
-  <h1>Manuel Fas</h1>
-  <div class="foot">
-    <div>Machine learning researcher and engineer<br><span>Salamanca, Spain</span></div>
-    <span>fasmanuel2002.github.io</span>
+  <div class="text">
+    <h1>Manuel Fas</h1>
+    Junior machine learning researcher<br><span>Salamanca, Spain</span>
   </div>
+  <span class="host">fasmanuel2002.github.io</span>
 </body>
 </html>
