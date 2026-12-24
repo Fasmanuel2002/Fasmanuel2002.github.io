@@ -24,6 +24,13 @@
   --logo-chip: transparent;
   --logo-pad: 0;
 
+  /* Contribution calendar: a neutral empty day, then greens that also differ in lightness. */
+  --day-0: #e3e1d6;
+  --day-1: #6fc581;
+  --day-2: #3a9e52;
+  --day-3: #1f7436;
+  --day-4: #0b4a20;
+
   --font-display: 'Andada Pro', 'Andada Fallback', Georgia, serif;
   --font-body: 'Alegreya Sans', 'Alegreya Fallback', system-ui, sans-serif;
 
@@ -64,6 +71,11 @@
     --logo-blend: normal;
     --logo-chip: #ffffff;
     --logo-pad: 0.3rem;
+    --day-0: #30302a;
+    --day-1: #14652f;
+    --day-2: #1f8c43;
+    --day-3: #35b659;
+    --day-4: #7ce994;
   }
 }
 
@@ -82,6 +94,11 @@ html:is([data-theme='dark']) {
   --logo-blend: normal;
   --logo-chip: #ffffff;
   --logo-pad: 0.3rem;
+  --day-0: #30302a;
+  --day-1: #14652f;
+  --day-2: #1f8c43;
+  --day-3: #35b659;
+  --day-4: #7ce994;
 }
 
 .theme-toggle__moon {
@@ -833,27 +850,41 @@ main > * > .back {
 .calendar__half > svg {
   grid-column: 1 / -1;
   width: 100%;
+  overflow: visible; /* the outline of a chosen day at the edge */
+  cursor: pointer;
+}
+
+/* The chosen day: an outline in the gap around the square, set off from dark squares by a paper halo. */
+.calendar rect {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.calendar .calendar__halo {
+  stroke: var(--paper);
+  stroke-width: 5;
 }
 
 .calendar path {
-  stroke: var(--rule);
+  stroke: var(--day-0);
   stroke-width: 10;
 }
 
 .calendar path:nth-child(2) {
-  stroke: color-mix(in oklab, var(--accent) 32%, var(--rule));
+  stroke: var(--day-1);
 }
 
 .calendar path:nth-child(3) {
-  stroke: color-mix(in oklab, var(--accent) 58%, var(--rule));
+  stroke: var(--day-2);
 }
 
 .calendar path:nth-child(4) {
-  stroke: var(--accent);
+  stroke: var(--day-3);
 }
 
 .calendar path:nth-child(5) {
-  stroke: color-mix(in oklab, var(--accent) 50%, var(--ink));
+  stroke: var(--day-4);
 }
 
 .calendar__key {
@@ -878,6 +909,53 @@ main > * > .back {
   .calendar {
     grid-template-columns: repeat(var(--year), minmax(0, 1fr));
   }
+}
+
+/* What was done on the chosen day. The height covers most days, so the page rarely moves between them. */
+.day {
+  min-height: 11rem;
+  margin-bottom: 1.5rem;
+}
+
+.day__steps {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.day__steps button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--muted);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.day__steps button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.day__steps button[aria-disabled='true'] {
+  border-color: var(--rule);
+  color: var(--muted);
+  cursor: default;
+}
+
+.day__date {
+  font-weight: 500;
+}
+
+.day ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Controls that do nothing without JavaScript. */
+html:not(.js) .needs-js {
+  display: none;
 }
 
 .repos {
