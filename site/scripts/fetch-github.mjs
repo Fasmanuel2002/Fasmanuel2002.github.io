@@ -10,6 +10,9 @@ import { resolve } from 'node:path';
 
 const LEVELS = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'];
 
+// Public repositories the author chose not to name, as "owner/name". Their contributions still count.
+const HIDDEN = ['FasmanuelBISITE/T2.7.1'];
+
 // `privacy: PUBLIC` matters: the author's own token can also see private repositories. The activity
 // lists have no such filter, so publicWork() drops private repositories by `isPrivate`.
 // shortcut: at most 100 entries per list and per repository, with a warning; add paging if it appears.
@@ -50,8 +53,8 @@ const longDate = (date) => formatDate(date, { dateStyle: 'long' });
 const plural = (n, noun) => `${formatInt(n)} ${noun}${n === 1 ? '' : 's'}`;
 
 /**
- * What was done on each day, public repositories only: [{ count, more, work: [{ repo, what }] }].
- * `repo` points into `repos`; `more` is the part of the count that has no public details.
+ * What was done on each day, public repositories only and without the HIDDEN ones: [{ count, more, work: [{ repo, what }] }].
+ * `repo` points into `repos`; `more` is the part of the count that is not in `work`.
  */
 function publicWork(collection, days, login) {
   const { commitContributionsByRepository: commits, ...lists } = collection;
@@ -74,7 +77,12 @@ function publicWork(collection, days, login) {
     ...lists.issueContributions.nodes.map((node) => ({ ...node, ...node.issue, noun: 'issue', count: 1 })),
     ...lists.pullRequestReviewContributions.nodes.map((node) => ({ ...node, ...node.pullRequestReview, noun: 'code review', count: 1 })),
     ...lists.repositoryContributions.nodes.map((node) => ({ ...node, noun: null, count: 1 })),
-  ].filter(({ repository }) => repository?.isPrivate === false); // never let a private name past this line
+  ].filter(
+    // Never let a private or hidden name past this line.
+    ({ repository }) =>
+      repository?.isPrivate === false &&
+      !HIDDEN.some((name) => name.toLowerCase() === repository.nameWithOwner.toLowerCase()),
+  );
 
   const repos = [];
   const perDay = new Map(days.map((day) => [day.date, new Map()]));
