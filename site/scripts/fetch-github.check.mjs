@@ -10,11 +10,12 @@ const PROFILE = 'https://github.com/someone';
 const now = new Date('2026-12-24T23:30:00Z');
 
 // Sunday 2025-12-21 to Thursday 2026-12-24: 52 full weeks and one of 5 days, one contribution a day in
-// March except 4 on March 2: a commit and a new repository here, a pull request elsewhere, one private.
+// March except 6 on March 2: a commit and a new repository here, a pull request elsewhere, one private
+// and two in a repository the author hides.
 const answer = () => {
   const days = Array.from({ length: 369 }, (_, i) => {
     const date = new Date(Date.UTC(2025, 11, 21 + i)).toISOString().slice(0, 10);
-    const count = date === '2026-03-02' ? 4 : date.startsWith('2026-03') ? 1 : 0;
+    const count = date === '2026-03-02' ? 6 : date.startsWith('2026-03') ? 1 : 0;
     return { date, contributionCount: count, contributionLevel: count ? 'FOURTH_QUARTILE' : 'NONE' };
   });
   const weeks = Array.from({ length: 53 }, (_, i) => ({ contributionDays: days.slice(i * 7, i * 7 + 7) }));
@@ -33,6 +34,7 @@ const answer = () => {
       contributionCalendar: { totalContributions: 1031, weeks },
       commitContributionsByRepository: [
         { repository: repository('someone/a'), contributions: list({ occurredAt, commitCount: 1 }) },
+        { repository: repository('fasmanuelbisite/t2.7.1'), contributions: list({ occurredAt, commitCount: 2 }) },
         { repository: repository('someone/secret', true), contributions: list({ occurredAt, commitCount: 1 }) },
         { repository: { ...repository('someone/unknown'), isPrivate: undefined }, contributions: list({ occurredAt, commitCount: 1 }) },
       ],
@@ -48,7 +50,7 @@ const answer = () => {
 const section = toSection(answer(), PROFILE, now);
 assert.equal(section.contributions, '1,031');
 assert.equal(section.updatedDisplay, 'Dec 24, 2026');
-assert.match(section.calendar.alt, /from December 21, 2025 to December 24, 2026\. The busiest month was March 2026, with 34\. Single days/);
+assert.match(section.calendar.alt, /from December 21, 2025 to December 24, 2026\. The busiest month was March 2026, with 36\. Single days/);
 assert.deepEqual(section.repositories.map((repo) => repo.name), ['a', 'b', 'c', 'd', 'e', 'f']);
 
 // Geometry: every day is one square, no two share a place, and the second half starts with a month name.
@@ -61,16 +63,16 @@ assert.ok(halves[1].levels[0].endsWith('M300 53h10')); // last column, Thursday 
 assert.deepEqual(halves[0].months[0], { column: 2, label: 'Jan' });
 assert.deepEqual(halves[1].months[0], { column: 1, label: 'Jul' });
 
-// Days: private repositories are dropped, other owners are named, the rest is only a number.
+// Days: private and hidden repositories are dropped, other owners are named, the rest is only a number.
 const dayOf = (date) => section.days[(Date.parse(date) - Date.parse(section.firstDay)) / 86_400_000];
-assert.ok(!/secret|unknown/.test(JSON.stringify(section)));
+assert.ok(!/secret|unknown|t2\.7\.1/i.test(JSON.stringify(section)));
 assert.deepEqual(section.repos, [
   { name: 'a', url: 'https://github.com/someone/a' },
   { name: 'other/tool', url: 'https://github.com/other/tool' },
 ]);
 assert.deepEqual(dayOf('2026-03-02'), {
-  count: 4,
-  more: 1,
+  count: 6,
+  more: 3,
   work: [{ repo: 0, what: '1 commit, created the repository' }, { repo: 1, what: '1 pull request' }],
 });
 assert.deepEqual(dayOf('2026-03-03'), { count: 1, more: 1 });
