@@ -1,0 +1,136 @@
+{
+  "updated": "2026-12-24",
+  "updatedDisplay": "Dec 24, 2026",
+  "contributions": "1,035",
+  "publicRepositories": "23",
+  "calendar": {
+    "alt": "Contribution calendar: 1,035 contributions from December 21, 2025 to December 24, 2026. The busiest month was March 2026, with 124.",
+    "busiest": "Busiest month: March 2026, 124 contributions",
+    "weeks": 53,
+    "halfWeeks": 27,
+    "halves": [
+      {
+        "weeks": 27,
+        "months": [
+          {
+            "column": 2,
+            "label": "Jan"
+          },
+          {
+            "column": 7,
+            "label": "Feb"
+          },
+          {
+            "column": 11,
+            "label": "Mar"
+          },
+          {
+            "column": 15,
+            "label": "Apr"
+          },
+          {
+            "column": 19,
+            "label": "May"
+          },
+          {
+            "column": 24,
+            "label": "Jun"
+          }
+        ],
+        "levels": [
+          "M0 5h10M12 5h10M12 65h10M48 17h10M48 29h10M48 41h10M48 53h10M48 65h10M48 77h10M60 5h10M60 17h10M60 29h10M60 41h10M60 53h10M60 65h10M60 77h10M72 5h10M72 17h10M72 65h10M84 17h10M96 5h10M108 5h10M108 77h10M120 5h10M144 41h10M144 53h10M144 65h10M144 77h10M156 65h10M156 77h10M180 65h10M180 77h10M192 17h10M192 77h10M204 77h10M216 5h10M216 29h10M216 53h10M216 65h10M216 77h10M228 5h10M228 53h10M228 65h10M228 77h10M240 77h10M264 5h10M264 65h10M276 77h10M288 5h10M288 41h10M288 53h10M288 65h10M288 77h10M300 5h10M300 77h10M312 5h10",
+          "M0 17h10M0 41h10M0 53h10M0 65h10M0 77h10M12 41h10M12 53h10M24 77h10M36 5h10M36 29h10M36 65h10M36 77h10M48 5h10M72 29h10M72 41h10M72 53h10M84 5h10M84 29h10M84 53h10M84 65h10M96 65h10M96 77h10M108 17h10M108 29h10M108 65h10M120 29h10M120 41h10M132 17h10M132 65h10M144 29h10M156 29h10M168 29h10M180 17h10M180 29h10M180 41h10M180 53h10M192 29h10M192 41h10M192 65h10M204 5h10M204 41h10M204 53h10M204 65h10M216 17h10M216 41h10M228 17h10M228 29h10M228 41h10M240 5h10M240 65h10M252 5h10M252 29h10M252 77h10M264 29h10M276 5h10M276 41h10M276 53h10M276 65h10M288 17h10M300 29h10M300 65h10M312 17h10M312 77h10",
+          "M0 29h10M12 17h10M12 29h10M12 77h10M24 5h10M24 41h10M24 53h10M24 65h10M36 41h10M72 77h10M84 41h10M84 77h10M96 17h10M96 29h10M96 41h10M96 53h10M108 41h10M108 53h10M120 17h10M120 53h10M120 65h10M120 77h10M132 5h10M132 29h10M132 41h10M132 53h10M132 77h10M144 17h10M156 5h10M156 17h10M156 53h10M168 5h10M168 53h10M168 65h10M180 5h10M192 5h10M192 53h10M204 17h10M204 29h10M240 41h10M240 53h10M252 53h10M264 17h10M264 41h10M264 53h10M264 77h10M276 17h10M276 29h10M288 29h10M300 17h10M300 41h10M300 53h10M312 29h10M312 41h10M312 53h10",
+          "M24 17h10M36 53h10M168 41h10M168 77h10M252 17h10M252 41h10",
+          "M24 29h10M36 17h10M144 5h10M156 41h10M168 17h10M240 17h10M240 29h10M252 65h10M312 65h10"
+        ]
+      },
+      {
+        "weeks": 26,
+        "months": [
+          {
+            "column": 1,
+            "label": "Jul"
+          },
+          {
+            "column": 5,
+            "label": "Aug"
+          },
+          {
+            "column": 10,
+            "label": "Sep"
+          },
+          {
+            "column": 14,
+            "label": "Oct"
+          },
+          {
+            "column": 19,
+            "label": "Nov"
+          },
+          {
+            "column": 23,
+            "label": "Dec"
+          }
+        ],
+        "levels": [
+          "M0 29h10M0 41h10M0 53h10M12 5h10M12 17h10M12 29h10M12 41h10M12 77h10M24 29h10M24 41h10M24 53h10M24 77h10M36 5h10M36 17h10M36 77h10M48 5h10M48 65h10M60 17h10M60 65h10M60 77h10M72 5h10M72 17h10M72 77h10M84 5h10M84 17h10M84 29h10M84 41h10M96 41h10M96 65h10M108 17h10M108 29h10M144 77h10M156 5h10M156 65h10M156 77h10M168 17h10M168 53h10M180 5h10M180 17h10M216 17h10M216 77h10M228 5h10M228 53h10M228 77h10M240 5h10M240 29h10M240 41h10M240 53h10M240 77h10M252 5h10M264 5h10M276 29h10M276 41h10M276 53h10M288 5h10M288 17h10M300 53h10",
+          "M0 5h10M0 17h10M0 77h10M12 53h10M12 65h10M24 17h10M36 29h10M36 41h10M36 53h10M48 17h10M48 41h10M48 53h10M48 77h10M60 5h10M60 41h10M60 53h10M72 29h10M72 41h10M72 65h10M84 53h10M84 65h10M84 77h10M96 5h10M96 17h10M96 29h10M96 53h10M96 77h10M108 5h10M108 41h10M108 53h10M108 65h10M108 77h10M120 29h10M120 65h10M120 77h10M132 5h10M132 17h10M132 65h10M144 5h10M144 17h10M144 53h10M156 17h10M156 41h10M168 29h10M168 77h10M180 29h10M180 77h10M192 17h10M192 41h10M204 77h10M216 41h10M216 65h10M228 17h10M228 29h10M228 41h10M252 41h10M252 77h10M264 77h10M276 5h10M276 17h10M276 77h10M288 29h10M288 77h10M300 29h10",
+          "M0 65h10M24 5h10M24 65h10M36 65h10M48 29h10M60 29h10M72 53h10M120 5h10M120 17h10M120 53h10M132 41h10M132 53h10M132 77h10M144 29h10M144 41h10M144 65h10M156 29h10M156 53h10M168 5h10M168 41h10M168 65h10M180 41h10M180 53h10M192 5h10M192 29h10M192 53h10M192 65h10M204 5h10M204 17h10M204 29h10M204 41h10M204 53h10M204 65h10M216 5h10M216 29h10M216 53h10M228 65h10M240 17h10M240 65h10M252 17h10M252 53h10M264 17h10M264 29h10M264 41h10M264 65h10M276 65h10M288 41h10M288 65h10M300 17h10",
+          "M120 41h10M180 65h10M192 77h10M252 29h10M252 65h10",
+          "M132 29h10M264 53h10M288 53h10M300 5h10M300 41h10"
+        ]
+      }
+    ]
+  },
+  "repositories": [
+    {
+      "name": "TwinsForChange",
+      "url": "https://github.com/Fasmanuel2002/TwinsForChange",
+      "description": "RAG application for education in Africa, using LLMs",
+      "language": "Jupyter Notebook",
+      "updated": "2026-12-23",
+      "updatedDisplay": "Dec 23, 2026"
+    },
+    {
+      "name": "gnn-rnaseq",
+      "url": "https://github.com/Fasmanuel2002/gnn-rnaseq",
+      "description": "Research in GNN's for RNA Seq",
+      "language": "Python",
+      "updated": "2026-12-23",
+      "updatedDisplay": "Dec 23, 2026"
+    },
+    {
+      "name": "Fasmanuel2002.github.io",
+      "url": "https://github.com/Fasmanuel2002/Fasmanuel2002.github.io",
+      "description": "Website for my resume and life",
+      "language": "JavaScript",
+      "updated": "2026-12-23",
+      "updatedDisplay": "Dec 23, 2026"
+    },
+    {
+      "name": "Paper-Reimplementations",
+      "url": "https://github.com/Fasmanuel2002/Paper-Reimplementations",
+      "description": "PyTorch reimplementations of baseline and state-of-the-art models in Machine Learning and AI",
+      "language": "Jupyter Notebook",
+      "updated": "2026-12-22",
+      "updatedDisplay": "Dec 22, 2026"
+    },
+    {
+      "name": "DeepMind_AI_research_foundations",
+      "url": "https://github.com/Fasmanuel2002/DeepMind_AI_research_foundations",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "updated": "2026-12-19",
+      "updatedDisplay": "Dec 19, 2026"
+    },
+    {
+      "name": "AAI_HSLU_TRACE",
+      "url": "https://github.com/Fasmanuel2002/AAI_HSLU_TRACE",
+      "description": "Research on Transformer-based User Representation from Attributed Clickstream Event Sequence",
+      "language": "Jupyter Notebook",
+      "updated": "2026-12-11",
+      "updatedDisplay": "Dec 11, 2026"
+    }
+  ]
+}

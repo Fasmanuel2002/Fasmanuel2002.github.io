@@ -21,7 +21,7 @@
   },
   "pdf": {
     "href": "/papers/TRACEPAPER_Report.pdf",
-    "pages": 36,
+    "pages": 37,
     "documentType": "Research project report"
   },
   "repository": {
@@ -67,7 +67,7 @@
     },
     {
       "name": "RetailRocket recommender system dataset",
-      "role": "Assessed and rejected: a 15-event minimum per session removed about 99.59% of sessions",
+      "role": "Assessed and rejected: a 15-event minimum per session removed about 99.20% of sessions",
       "url": null
     }
   ],

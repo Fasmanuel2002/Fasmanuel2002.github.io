@@ -1,5 +1,6 @@
 // Content shared by every route. All *.json files in this folder are generated from
-// data/data.json by scripts/sync-content.mjs. Do not edit them by hand.
+// data/data.json by scripts/sync-content.mjs, except github.json (scripts/fetch-github.mjs).
+// Do not edit them by hand.
 import shared from './shared.json';
 
 export const SITE = shared;

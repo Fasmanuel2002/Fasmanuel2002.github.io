@@ -7,7 +7,7 @@ The site is an English portfolio for Manuel Fas, built with Angular. Every page 
 
 | Path | Contents |
 |---|---|
-| `data/data.json` | The single source of truth for every fact on the site |
+| `data/data.json` | The single source of truth for every fact on the site, except the GitHub activity on Home |
 | `data/figures/` | Source images for the architecture figures |
 | `site/` | The Angular project |
 | `docs/` | Build summary, session overview, and QA report (once written) |
@@ -51,9 +51,16 @@ npx -y serve@14.2.6 dist/portfolio/browser -l 4200 --no-port-switching --no-clip
 
 Open http://localhost:4200. Press `Ctrl+C` to stop the server.
 
-`npm run build` does two things:
-1. It regenerates the site content, `sitemap.xml`, `robots.txt`, and `llms.txt` from `data/data.json`.
-2. It runs `ng build --configuration production`.
+`npm run build` does three things:
+1. It reads the GitHub activity shown on Home from the GitHub API. This needs a `GITHUB_TOKEN`. Without one it prints a warning and uses the committed `site/src/app/content/github.json`, which is fine for a preview.
+2. It regenerates the site content, `sitemap.xml`, `robots.txt`, and `llms.txt` from `data/data.json`.
+3. It runs `ng build --configuration production`.
+
+To refresh only the GitHub data, with the GitHub CLI logged in:
+
+```bash
+GITHUB_TOKEN=$(gh auth token) npm run github
+```
 
 ### Option B: development server with live reload
 
@@ -113,7 +120,7 @@ The site is a GitHub Pages **user site**, so the repository must be named `Fasma
 
 1. On GitHub, rename this repository to `Fasmanuel2002.github.io` (Settings > General > Repository name), or create a new repository with that name and push to it. If you rename it, update your local remote: `git remote set-url origin https://github.com/Fasmanuel2002/Fasmanuel2002.github.io.git`.
 2. In Settings > Pages, set **Source** to **GitHub Actions**.
-3. Push to `main`. The workflow `.github/workflows/deploy.yml` runs `npm ci` and `npm run build` in `site/`, then publishes `site/dist/portfolio/browser`.
+3. Push to `main`. The workflow `.github/workflows/deploy.yml` (which also runs once a day to refresh the GitHub section) runs `npm ci` and `npm run build` in `site/`, then publishes `site/dist/portfolio/browser`.
 
 - Every route is prerendered to `<route>/index.html`, which Pages serves directly. No SPA fallback is needed.
 - The public URL comes from `site.base_url` in `data/data.json`. Canonical URLs, Open Graph tags, the sitemap, and `llms.txt` all use that value.

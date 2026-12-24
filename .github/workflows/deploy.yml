@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Once a day, so the GitHub section on Home stays current without a push.
+  schedule:
+    - cron: '23 4 * * *'
 
 permissions:
   contents: read
@@ -31,6 +34,8 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
       - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       # Disable Jekyll so files and folders starting with "_" are served as-is.
       - run: touch dist/portfolio/browser/.nojekyll
       - uses: actions/upload-pages-artifact@v3
