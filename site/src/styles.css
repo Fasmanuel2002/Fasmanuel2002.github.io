@@ -779,19 +779,28 @@ main > * > .back {
 
 .home-about {
   max-width: 38rem;
-  margin-bottom: 2rem;
+}
+
+/* The page is written in the order phones show it. Wider screens put Projects right after the opening. */
+@media (min-width: 48rem) {
+  main > app-home {
+    display: flex;
+    flex-direction: column;
+    reading-flow: flex-visual; /* Tab follows the visual order where supported */
+  }
+
+  .intro,
+  .home-projects {
+    order: -1;
+  }
 }
 
 /* About: the text beside the short CV. */
 @media (min-width: 64rem) {
-  .home-section--about {
+  .home-background {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     column-gap: 5rem;
-  }
-
-  .home-section--about > h2 {
-    grid-column: 1 / -1;
   }
 }
 
@@ -810,6 +819,96 @@ main > * > .back {
 @media (min-width: 40rem) {
   .background > li {
     grid-template-columns: 9.5rem minmax(0, 1fr);
+  }
+}
+
+/* GitHub: a year of contributions, one column per week. The two halves stack on phones and join into
+   one year from 40rem; the month names are text, so they keep their size when the squares shrink. */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(var(--half), minmax(0, 1fr));
+  row-gap: 1rem;
+  margin-block: 1.75rem 2.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.calendar__half {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+  grid-column: span var(--weeks);
+}
+
+.calendar__half > span {
+  grid-row: 1;
+  white-space: nowrap;
+}
+
+.calendar__half > svg {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.calendar path {
+  stroke: var(--rule);
+  stroke-width: 10;
+}
+
+.calendar path:nth-child(2) {
+  stroke: color-mix(in oklab, var(--accent) 32%, var(--rule));
+}
+
+.calendar path:nth-child(3) {
+  stroke: color-mix(in oklab, var(--accent) 58%, var(--rule));
+}
+
+.calendar path:nth-child(4) {
+  stroke: var(--accent);
+}
+
+.calendar path:nth-child(5) {
+  stroke: color-mix(in oklab, var(--accent) 50%, var(--ink));
+}
+
+.calendar__key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  grid-column: 1 / -1;
+}
+
+.calendar__scale {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.calendar__scale svg {
+  width: 5rem;
+}
+
+@media (min-width: 40rem) {
+  .calendar {
+    grid-template-columns: repeat(var(--year), minmax(0, 1fr));
+  }
+}
+
+.repos {
+  display: grid;
+  gap: 0 5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.repos > li {
+  padding-block: 0.9rem 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 48rem) {
+  .repos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

@@ -4,8 +4,9 @@
   "scripts": {
     "ng": "ng",
     "sync": "node scripts/sync-content.mjs",
+    "github": "node scripts/fetch-github.mjs",
     "start": "ng serve",
-    "build": "node scripts/sync-content.mjs && ng build --configuration production",
+    "build": "node scripts/fetch-github.mjs && node scripts/sync-content.mjs && ng build --configuration production",
     "watch": "ng build --watch --configuration development"
   },
   "private": true,

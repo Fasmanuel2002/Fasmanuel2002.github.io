@@ -468,16 +468,16 @@
       "date": "2026-01",
       "date_display": "January 2026",
       "language": "en",
-      "pages": 36,
+      "pages": 37,
       "repository": "https://github.com/Fasmanuel2002/AAI_HSLU_TRACE",
       "abstract": "On e-commerce websites, users often follow complex navigation paths while searching for products and ultimately completing a purchase. These navigation patterns generate clickstream data that captures detailed information about user interactions over time and across sessions. Such data can be leveraged to enhance personalization and improve recommendation systems by more effectively modeling user behavior and intent. This research presents a re-implementation and investigation of the TRACE architecture, a novel transformer-based approach designed to generate rich user embeddings from multi-session clickstream data for real-world recommendation applications. The study evaluates the effectiveness of TRACE in modeling complex user navigation patterns using alternative large-scale e-commerce datasets, due to the unavailability of the original dataset used in the TRACE paper.",
       "abstract_verbatim": true,
       "abstract_source": "source/papers/TRACEPAPER_Report.pdf, page 3",
       "source": "source/papers/TRACEPAPER_Report.pdf (cover page, pages 3-4)",
       "site_path": "/papers/TRACEPAPER_Report.pdf",
-      "source_file": "source/papers/TRACEPAPER_Report.pdf",
+      "source_file": "source/papers/TRACE_Report_ManuelFas.pdf",
       "site_path_source": "author decision 2026-10-18 (relayed by coordinator) (NR-15)",
-      "hosting_note": "The developer copies source_file into the site's public assets so it is served at site_path."
+      "hosting_note": "The developer copies source_file into the site's public assets so it is served at site_path. Clean version supplied by the author (author request 2026-12-24): same results as source/papers/TRACEPAPER_Report.pdf, with typos and inconsistent figures corrected. Page numbers in `source` fields refer to TRACEPAPER_Report.pdf unless they name the new file."
     },
     {
       "id": "paper-tfg-thesis",
@@ -514,13 +514,13 @@
       "date_display": "July 2026",
       "date_display_original": "Julio de 2026",
       "language": "Spanish cover, title and resumen; abstract in Spanish and English; chapters 1-7 in English",
-      "pages": 39,
+      "pages": 41,
       "repository": "https://github.com/Fasmanuel2002/UPSA_Thesis_Research",
       "repository_source": "source/papers/TFG_ManuelFasRuiz.pdf (cover link .../UPSA_Thesis_Research/tree/master)",
       "site_path": "/papers/TFG_ManuelFasRuiz.pdf",
-      "source_file": "source/papers/TFG_ManuelFasRuiz.pdf",
+      "source_file": "source/papers/Thesis_ManuelFas.pdf",
       "site_path_source": "author decision 2026-10-18 (relayed by coordinator) (NR-15)",
-      "hosting_note": "The developer copies source_file into the site's public assets so it is served at site_path. Hosted as-is per the author's decision: the cover keeps the supervisors' electronic-signature stamps (with partial ID numbers) and the file keeps template placeholder text.",
+      "hosting_note": "The developer copies source_file into the site's public assets so it is served at site_path. Clean version supplied by the author (author request 2026-12-24): no signature stamps, ID numbers or template placeholder text, and the same results as source/papers/TFG_ManuelFasRuiz.pdf. Page numbers in `source` fields refer to TFG_ManuelFasRuiz.pdf unless they name the new file.",
       "keywords": [
         "Survival analysis",
         "Deep learning",
@@ -706,8 +706,8 @@
           },
           {
             "name": "RetailRocket recommender system dataset",
-            "role": "Assessed and rejected: a 15-event minimum per session removed about 99.59% of sessions",
-            "source": "source/papers/TRACEPAPER_Report.pdf, pages 16-21"
+            "role": "Assessed and rejected: a 15-event minimum per session removed about 99.20% of sessions",
+            "source": "source/papers/TRACE_Report_ManuelFas.pdf, pages 16-21 (Table 1: 1,407,580 sessions before the filter, 11,201 after; the earlier report said 99.59%)"
           }
         ],
         "method": {
@@ -919,10 +919,10 @@
           ]
         },
         "results": {
-          "description": "Held-out test results as reported in thesis Table 2 (page 27) and the UPSA_Thesis_Research README results table (author decision NR-02, 2026-10-22)",
+          "description": "Held-out test results as reported in thesis Table 2 (page 22) and the UPSA_Thesis_Research README results table (author decision NR-02, 2026-10-22)",
           "best_model": "Cox-nnet",
           "best_model_c_index_display": "0.8750",
-          "best_model_source": "source/papers/TFG_ManuelFasRuiz.pdf, page 27 (Table 2: highest C-index, 0.8750)",
+          "best_model_source": "source/papers/Thesis_ManuelFas.pdf, page 22 (Table 2: highest C-index, 0.8750)",
           "metrics_table": [
             {
               "model": "Cox-nnet",
@@ -983,7 +983,7 @@
             "There is no external validation cohort."
           ],
           "limitations_source": "UPSA_Thesis_Research README (Limitations)",
-          "superseded_note": "The thesis abstract (page iii, English and Spanish) reports different figures from Table 2: it says DeepSurv had the best C-index (about 0.82) and was the only model with a statistically significant risk stratification. Table 2 (page 27) gives DeepSurv 0.8032, below Cox-nnet (0.8750), and a significant log-rank test for four of the five models. Per the author's decision of 2026-10-22 (NR-02), which reverses the 2026-10-18 decision, the abstract's figures are not used. The hosted thesis PDF still contains them on page iii.",
+          "superseded_note": "The thesis abstract (page iii, English and Spanish) reports different figures from Table 2: it says DeepSurv had the best C-index (about 0.82) and was the only model with a statistically significant risk stratification. Table 2 (page 27) gives DeepSurv 0.8032, below Cox-nnet (0.8750), and a significant log-rank test for four of the five models. Per the author's decision of 2026-10-22 (NR-02), which reverses the 2026-10-18 decision, the abstract's figures are not used. The hosted thesis PDF (Thesis_ManuelFas.pdf since 2026-12-24) still contains them on pages iii and iv.",
           "review": "NR-02",
           "source": [
             "source/papers/TFG_ManuelFasRuiz.pdf, page 27 (Table 2), page 28 (Figure 6) and page 31",
@@ -1498,7 +1498,7 @@
       ]
     },
     "other_public_repositories_show_on_site": false,
-    "other_public_repositories_note": "Not shown on the site (NR-23, default). Kept for reference only; the Projects page links to the GitHub profile instead.",
+    "other_public_repositories_note": "This list is not shown on the site and is kept for reference only. The GitHub section on Home reads the current repositories from the GitHub API instead (NR-23).",
     "other_public_repositories": [
       {
         "name": "Fasmanuel2002.github.io",
@@ -2540,7 +2540,7 @@
         "source/papers/TFG_ManuelFasRuiz.pdf (cover, pages v-vi)"
       ],
       "status": "resolved",
-      "decision": "Host both PDFs: /papers/TRACEPAPER_Report.pdf (from source/papers/TRACEPAPER_Report.pdf) and /papers/TFG_ManuelFasRuiz.pdf (from source/papers/TFG_ManuelFasRuiz.pdf). The developer copies them into the site's public assets. The thesis PDF is hosted as-is.",
+      "decision": "Host both PDFs: /papers/TRACEPAPER_Report.pdf (from source/papers/TRACEPAPER_Report.pdf) and /papers/TFG_ManuelFasRuiz.pdf (from source/papers/TFG_ManuelFasRuiz.pdf). The developer copies them into the site's public assets. The thesis PDF is hosted as-is. Update 2026-12-24 (author request 2026-12-24): both files were replaced at the same URLs by clean versions, source/papers/TRACE_Report_ManuelFas.pdf and source/papers/Thesis_ManuelFas.pdf.",
       "decision_source": "author decision 2026-10-18 (relayed by coordinator)",
       "blocking": false
     },
@@ -2648,7 +2648,7 @@
         "AAI_HSLU_TRACE/Otto_TRACE/model/trace.py"
       ],
       "status": "open",
-      "decision": "Left open as a low-priority note; it does not block the build.",
+      "decision": "The clean report of 2026-12-24 (TRACE_Report_ManuelFas.pdf) corrects the session counts, the ATC rate and the OTTO country. Still open: it says eight attention heads, while the code uses nhead=6.",
       "decision_source": "default set by coordinator 2026-10-18 (no answer from the author)",
       "blocking": false
     },
@@ -2682,9 +2682,9 @@
       "sources": [
         "gh repo list Fasmanuel2002 --visibility public (2026-10-18)"
       ],
-      "status": "resolved (default)",
-      "decision": "Non-featured repositories are not shown. The Projects page links to the GitHub profile (https://github.com/Fasmanuel2002) instead.",
-      "decision_source": "default set by coordinator 2026-10-18 (no answer from the author)",
+      "status": "resolved",
+      "decision": "Update 2026-12-24 (author request 2026-12-24): Home shows a GitHub section with the contribution calendar and the most recently updated public repositories, read from the GitHub API when the site is built (site/src/app/content/github.json). The Projects page still links to the GitHub profile (https://github.com/Fasmanuel2002).",
+      "decision_source": "author request 2026-12-24",
       "blocking": false
     },
     {

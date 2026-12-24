@@ -23,7 +23,7 @@ Revision 2026-12-23: full redesign (new fonts, palette, layout, motion, icon and
 
 ## External assets and justification
 
-The site loads nothing from third-party servers: no CDN, web-font service, analytics, tracking or third-party script. Everything below is self-hosted from `site/public/` and served from the site's own origin. The restyle of 2026-10-19 added no asset, font, library or script. The polish pass of 2026-10-21 added one image (the share card) and no font, library or script; its theme toggle is a few lines of the site's own Angular code plus a small inline script in `index.html`.
+The pages load nothing from third-party servers (the build reads the GitHub API, see "Update 2026-12-24"): no CDN, web-font service, analytics, tracking or third-party script. Everything below is self-hosted from `site/public/` and served from the site's own origin. The restyle of 2026-10-19 added no asset, font, library or script. The polish pass of 2026-10-21 added one image (the share card) and no font, library or script; its theme toggle is a few lines of the site's own Angular code plus a small inline script in `index.html`.
 
 | Asset | Source and licence | Served at | Size | Justification |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ The site loads nothing from third-party servers: no CDN, web-font service, analy
 | Font licences | Copies of the OFL texts | `/fonts/OFL-*.txt` | 18 KB | The OFL requires the licence to travel with redistributed font files. |
 | Profile photo | `source/profile_picture/linkedin_alejada_natural.png` (author's own, replaced 2026-11-16; metadata stripped on conversion) | `/images/linkedin_alejada_natural.jpg`, `/images/linkedin_alejada_natural.webp` (renamed from profile.* on 2026-11-16 so browsers do not show the cached old photo) | 38 KB JPEG, 16 KB WebP | Required by the brief. Resized to 800×800 (400×400 until 2026-12-23, which looked soft at the new size) with ImageMagick (JPEG quality 82); the WebP was generated locally at quality 80, with the JPEG as fallback. It is shown in the home hero, above the fold at every width, loaded eagerly with `fetchpriority="high"` (it is the mobile LCP element), and it is the JSON-LD `Person` image. Shown in its original colours, with no filter. Since 2026-10-21 the Open Graph image is the share card below. |
 | Share card (Open Graph image) | Made for this site on 2026-10-21 and redesigned on 2026-12-23, from `site/scripts/og-card.html` (committed source): name, headline, location and domain from data.json, the profile photo, the two fonts above and the site palette. Rendered with the local Chrome; the command is in the root `README.md`. | `/images/og-card.png` (1200×630) | 83 KB | Link previews on LinkedIn, X, Slack and similar. The 400×400 headshot was too small for `summary_large_image` cards. `npm run build` fails if the card's text no longer matches data.json or the PNG is not 1200×630. |
-| Research PDFs | `source/papers/TRACEPAPER_Report.pdf`, `source/papers/TFG_ManuelFasRuiz.pdf` (byte-identical copies) | `/papers/TRACEPAPER_Report.pdf`, `/papers/TFG_ManuelFasRuiz.pdf` | 1.3 MB, 5.5 MB | Author decision NR-15: host both PDFs at these paths. The thesis is hosted as-is, also by author decision. |
+| Research PDFs | `source/papers/TRACE_Report_ManuelFas.pdf`, `source/papers/Thesis_ManuelFas.pdf` (byte-identical copies, clean versions supplied by the author on 2026-12-24) | `/papers/TRACEPAPER_Report.pdf`, `/papers/TFG_ManuelFasRuiz.pdf` (URLs unchanged) | 1.0 MB, 2.5 MB | Author decision NR-15: host both PDFs at these paths. The clean versions replace the first ones at the author's request. |
 | Employer logos (BISITE, AIR Institute, HSLU, Wembley Studios) | Logos supplied by the author (`source/logos/`, recorded in data.json `experience[].logo`) | `/images/logos/*.webp` (160 px wide) | 1–3 KB each | Shown decoratively (empty alt, `aria-hidden`) as small grayscale marks beside each role on /experience; the organization name is the link to `organization_url`. |
 | Site icon (the hill) | Drawn for this site; chosen by the author on 2026-12-23 from `docs/logo-options/`. One path, also inline in `app.html`, `404.html` and `og-card.html`. | `/favicon.svg` (lighter in dark mode), `/favicon.ico` (16, 32, 48 px), `/apple-touch-icon.png` (180 px) | under 20 KB | Browser tab, home screen and header mark. |
 | GitHub and LinkedIn line icons | Feather icons, MIT licence (two SVG paths, inline in `contact-icon.ts` and `404.html`). The email and download icons were drawn for this site. | inline | under 1 KB | One line style for every icon. |
@@ -92,7 +92,7 @@ Crawl and AI-readability files in the build output: `sitemap.xml` (all nine rout
 - **The site URL lives in one place: `site.base_url` in `data/data.json`.** It is `https://fasmanuel2002.github.io` (NR-01 resolved on 2026-10-19). Canonical URLs, `og:url`, `og:image`, JSON-LD, the sitemap, robots.txt and llms.txt are all derived from it.
   - To change it, edit that one value and run `npm run build`.
   - Page URLs come from `pageUrl()` in the sync script, which writes each page's `url` into `shared.json` for the canonical and `og:url`. In the app, `absoluteUrl()` in `src/app/content/content.ts` only builds file URLs, such as `og:image`.
-- `npm run build` runs the sync and then `ng build --configuration production`. The generated files are committed, so a plain `ng build --configuration production` also works.
+- `npm run build` reads the GitHub activity (since 2026-12-24), runs the sync and then `ng build --configuration production`. The generated files are committed, so a plain `ng build --configuration production` also works.
 - If `../data/data.json` is not visible (for example in a build that only has the `site` folder), the sync prints a notice and the committed files are used.
 - Every sentence the script composes from data has a check: a page description, section summary or count fails the build if data.json changes underneath it. Descriptions are also checked to stay under 160 characters.
 
@@ -367,7 +367,7 @@ The full steps are in the root `README.md`. The workflow is `.github/workflows/d
 |---|---|
 | Repository | Must be named `Fasmanuel2002.github.io` (a user site), so the site is served from the root with base href `/` |
 | Pages source | Settings > Pages > Source: **GitHub Actions** |
-| Workflow | On push to `main` (or manually): `npm ci` and `npm run build` in `site/`, `touch dist/portfolio/browser/.nojekyll`, then it uploads and deploys `site/dist/portfolio/browser` |
+| Workflow | On push to `main`, once a day (or manually): `npm ci` and `npm run build` in `site/`, `touch dist/portfolio/browser/.nojekyll`, then it uploads and deploys `site/dist/portfolio/browser` |
 | Node | From `site/.nvmrc` (24) |
 | Output folder | `site/dist/portfolio/browser`, the Angular default for this project, matching the workflow |
 
@@ -674,3 +674,37 @@ Not checked: real devices, Safari, Firefox and screen readers. On Android the sc
 - `twinsforchange.com` did not answer. Is the server up?
 - Switch Transformers repository: there are no training logs, checkpoints or span-filling script, so the results rest on the README and its results image. The README has no span-filling score for the dense model (shown as "Not reported"). `expert_dropout: 0.0` in the config is not used (the code applies 0.1). The README says every weight uses the truncated normal, but embeddings use N(0, 0.02). It does not credit the figure to the paper.
 - NR-24 (reuse rights of paper figures) and NR-26 (Hack4Edu wording, dates, role) are still open.
+
+## Update 2026-12-24
+
+Three author requests: clean PDFs, a new order on phones, and a GitHub section.
+
+**PDFs.** The clean thesis (41 pages) and TRACE report (37 pages) replace the first versions at the same URLs. The thesis table caption now says page 22, and the RetailRocket figure is 99.20%.
+
+**Home order.** Phones show the opening, About, Experience and education, Projects, GitHub. From 48rem the order is as before, with GitHub last. The HTML follows the phone order. CSS `order` moves Projects up on wider screens, and `reading-flow` makes the Tab key follow. Browsers without `reading-flow` keep the phone order for the Tab key on wide screens.
+
+**GitHub section.** One sentence, the contribution calendar, the six most recently updated public repositories (forks and the profile README left out), and a link to the profile.
+- `site/scripts/fetch-github.mjs` sends one query to the GitHub API and writes `site/src/app/content/github.json`, the only page content that does not come from `data/data.json`.
+- It runs at build time because the calendar needs a token, which must never reach visitors. The page also stays prerendered, with no third-party request.
+- The query asks for public repositories only.
+- **Refresh:** on every push to `main` and once a day at 04:23 UTC, with the workflow's own token. GitHub runs the schedule only from the default branch, and pauses it in a public repository after 60 days without activity.
+- **Fallback:** with no token, or if the request or the checks on the answer fail, the build prints a warning and uses the committed `github.json`. "Updated" on the page shows how old the data is.
+- **By hand:** `GITHUB_TOKEN=$(gh auth token) npm run github` in `site/`. Self-check: `node scripts/fetch-github.check.mjs`.
+
+**Checks (production build, installed Chrome 159, local server).**
+
+| Check | Result |
+|---|---|
+| Build with a token, without one, with a wrong one and with a malformed one | All succeed. The last three keep the snapshot, and the token is not printed. |
+| Self-check of validation, calendar geometry and fallback | Pass |
+| Section order at 320–375 px and at 768–1920 px | As described above |
+| Horizontal overflow at 320, 360, 375, 768, 1024, 1280 and 1920 px | None |
+| axe-core on Home, thesis and TRACE pages, 375 and 1280 px, light and dark | 0 violations |
+| Console errors, third-party requests, one h1, heading order | Clean |
+| Keyboard order at 375 and 1280 px | Follows the visual order |
+| JavaScript off | The whole section is in the HTML |
+| Lighthouse on Home, mobile, three runs | 100 in performance, accessibility, best practices and SEO. Layout shift 0. Measured locally; the live site will score a little lower. |
+| PDFs in the build | Byte-identical to the new source files |
+| Token or private repository names in the build | None |
+
+Not checked: the workflow itself (nothing was pushed), Safari, Firefox, real devices and screen readers.

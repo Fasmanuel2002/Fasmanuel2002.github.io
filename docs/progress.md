@@ -1,12 +1,12 @@
 # Progress
 
-Last updated: 2026-12-23. Update this file at the end of each work session.
+Last updated: 2026-12-24. Update this file at the end of each work session.
 
 ## Status
 
 | Where | What it shows |
 |---|---|
-| Live site (`main`) | Finished design on every page, since 2026-12-23 at 09:56. |
+| Live site (`main`) | Finished design on every page since 2026-12-23, plus the changes of 2026-12-24 below. |
 | Branch `redesign-editorial` | Same content as the live site. |
 
 ## Done
@@ -22,17 +22,22 @@ Last updated: 2026-12-23. Update this file at the end of each work session.
 - [x] Deleted four unused font families, `scroll-effects.ts` and the old logo drafts
 - [x] Checks in Chrome: accessibility, layout from 320 to 1920 px, links between pages, keyboard. Lighthouse 95 or more on mobile, 100 on desktop
 - [x] Merged into `main`; all 10 live pages checked
+- [x] 2026-12-24: clean thesis and TRACE PDFs at the same URLs, with the page counts, the Table 2 page and the 99.20% figure corrected
+- [x] 2026-12-24: Home on phones reads About, Experience and education, Projects, GitHub. Wider screens keep Projects first
+- [x] 2026-12-24: GitHub section on Home (contribution calendar and latest repositories), read from the GitHub API at build time and refreshed daily by the workflow
 
 ## Next
 
+- [ ] Check that the first daily run (04:23 UTC) refreshed the "Updated" date in the GitHub section
 - [ ] Look at the site in Safari, in Firefox and on a real phone
 
 ## Decisions for the author
 
+- [ ] The clean thesis PDF still says in both abstracts (pages iii and iv) that DeepSurv is best (about 0.82) and the only significant model. Table 2 and the site say Cox-nnet (0.8750) and four significant models. Correct the abstract and export again?
 - [ ] The CV PDF still uses the stronger wording that the site dropped. Update it too?
-- [ ] Update `CLAUDE.md`, which still says Home has no projects section?
+- [ ] Update `CLAUDE.md`, which still says Home has no projects section and that all facts come from `data.json` (the GitHub section is now an exception)?
 - [ ] `twinsforchange.com` did not answer on 2026-12-23. Is it up?
 - [ ] Confirm the Hack4Edu wording, dates and role (NR-26)
 - [ ] Confirm the reuse rights of the paper figures (NR-24)
 
-Details: `docs/build-summary.md`, "Redesign (2026-12-23)".
+Details: `docs/build-summary.md`, "Redesign (2026-12-23)" and "Update 2026-12-24".

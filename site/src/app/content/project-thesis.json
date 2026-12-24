@@ -19,7 +19,7 @@
   },
   "pdf": {
     "href": "/papers/TFG_ManuelFasRuiz.pdf",
-    "pages": 39,
+    "pages": 41,
     "documentType": "Bachelor's Thesis"
   },
   "repository": {
@@ -61,7 +61,7 @@
     "interpretability": "SHAP attributions with 50 bootstrap resamples for DeepSurv and Cox-nnet; gene-set enrichment against GO, KEGG and Reactome with GSEApy; STRING protein-protein interaction cross-check; Random Survival Forest minimal-depth interaction analysis"
   },
   "results": {
-    "caption": "Held-out test results as reported in thesis Table 2 (page 27)",
+    "caption": "Held-out test results as reported in thesis Table 2 (page 22)",
     "rows": [
       {
         "model": "Cox-nnet",

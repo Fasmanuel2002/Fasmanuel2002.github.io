@@ -29,7 +29,30 @@
   </picture>
 </header>
 
-<section class="home-section" aria-labelledby="projects-title">
+<!-- Reading order: About, Experience, Projects, GitHub, as on phones. Wider screens show Projects first (styles.css). -->
+<div class="home-background">
+  <section class="home-section" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p class="home-about">{{ page.about }}</p>
+  </section>
+
+  <section class="home-section" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience and education</h2>
+    <ul class="background">
+      @for (item of page.background; track item.fragment) {
+        <li>
+          <span class="background__dates">{{ item.dates }}</span>
+          <span
+            ><a [routerLink]="item.route" [fragment]="item.fragment">{{ item.title }}</a
+            ><span class="visually-hidden">, </span><span class="sub">{{ item.organization }}</span></span
+          >
+        </li>
+      }
+    </ul>
+  </section>
+</div>
+
+<section class="home-section home-projects" aria-labelledby="projects-title">
   <h2 id="projects-title">Projects</h2>
   <ul class="results">
     @for (project of page.projects; track project.path) {
@@ -52,18 +75,64 @@
   </ul>
 </section>
 
-<section class="home-section home-section--about" aria-labelledby="about-title">
-  <h2 id="about-title">About</h2>
-  <p class="home-about">{{ page.about }}</p>
-  <ul class="background">
-    @for (item of page.background; track item.fragment) {
+<section class="home-section" aria-labelledby="github-title">
+  <h2 id="github-title">GitHub</h2>
+  <p>
+    I made {{ github.contributions }} contributions on GitHub in the last year, and I have
+    {{ github.publicRepositories }} public repositories, not counting forks.
+  </p>
+  <div
+    class="calendar"
+    role="img"
+    [attr.aria-label]="github.calendar.alt"
+    [style.--year]="github.calendar.weeks"
+    [style.--half]="github.calendar.halfWeeks"
+  >
+    @for (half of github.calendar.halves; track $index) {
+      <div class="calendar__half" [style.--weeks]="half.weeks">
+        @for (month of half.months; track month.label) {
+          <span [style.grid-column-start]="month.column">{{ month.label }}</span>
+        }
+        <svg [attr.viewBox]="'0 0 ' + half.weeks * 12 + ' 82'">
+          @for (squares of half.levels; track $index) {
+            <path [attr.d]="squares" />
+          }
+        </svg>
+      </div>
+    }
+    <p class="calendar__key">
+      <span>{{ github.calendar.busiest }}</span>
+      <span class="calendar__scale">
+        Less
+        <svg viewBox="0 0 58 10">
+          @for (squares of github.calendar.halves[0].levels; track $index) {
+            <path [attr.d]="'M' + $index * 12 + ' 5h10'" />
+          }
+        </svg>
+        More
+      </span>
+    </p>
+  </div>
+  <ul class="repos">
+    @for (repo of github.repositories; track repo.url) {
       <li>
-        <span class="background__dates">{{ item.dates }}</span>
-        <span
-          ><a [routerLink]="item.route" [fragment]="item.fragment">{{ item.title }}</a
-          ><span class="visually-hidden">, </span><span class="sub">{{ item.organization }}</span></span
-        >
+        <a [href]="repo.url">{{ repo.name }}</a>
+        @if (repo.description) {
+          <p>{{ repo.description }}</p>
+        }
+        <p class="sub">
+          @if (repo.language) {
+            {{ repo.language }}, updated
+          } @else {
+            Updated
+          }
+          <time [attr.datetime]="repo.updated">{{ repo.updatedDisplay }}</time>
+        </p>
       </li>
     }
   </ul>
+  <p class="link-list">
+    <a [href]="page.githubUrl">Full profile on GitHub</a>
+    <span class="sub">Updated <time [attr.datetime]="github.updated">{{ github.updatedDisplay }}</time></span>
+  </p>
 </section>

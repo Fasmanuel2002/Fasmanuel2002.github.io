@@ -408,7 +408,7 @@ const thesisResultsCaption = thesisSource.results.description.replace(
   / and the UPSA_Thesis_Research README results table \(author decision NR-02, 2026-10-22\)$/,
   '',
 );
-expect(thesisResultsCaption === 'Held-out test results as reported in thesis Table 2 (page 27)', 'unexpected thesis results description');
+expect(thesisResultsCaption === 'Held-out test results as reported in thesis Table 2 (page 22)', 'unexpected thesis results description');
 const thesis = {
   id: thesisSource.id,
   rank: thesisSource.featured_rank,
@@ -1004,6 +1004,7 @@ const contentFiles = {
   },
   home: {
     intro: `I’m a ${currentRole}.`,
+    githubUrl: githubProfile.url,
     projects: homeProjects,
     about: `${whoIAm.text.slice(aboutStart)} I’m ${openTo}.`,
     background: [
