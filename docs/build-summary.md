@@ -684,9 +684,13 @@ Three author requests: clean PDFs, a new order on Home, and a GitHub section.
 **Home order.** Every width shows the opening, About, Experience and education, Projects, GitHub. About sits beside Experience and education from 64rem. The HTML has the same order, so the Tab key and screen readers follow it. A first version kept Projects first from 48rem; the author changed that the same day.
 
 **GitHub section.** One sentence, the contribution calendar, the six most recently updated public repositories (forks and the profile README left out), and a link to the profile.
+- **Calendar colours.** The calendar has its own green scale, like GitHub's (`--day-0` to `--day-4` in `styles.css`), because in the first olive version days with and without contributions looked too alike. Empty days are neutral, and every step also differs in lightness, so it works for colour-blind readers.
+- **One day at a time.** Clicking a day, or using "Previous day" and "Next day", shows what was done in each public repository. The panel starts on the last active day. Contributions without public details are shown only as a number, usually private work. A click is turned into a day by `site/src/app/calendar-day.ts`, so the drawing stays at one path per level.
+- **Privacy.** The script drops every activity entry whose repository is not explicitly public before it writes anything, and the self-check covers this.
+- **Limit.** GitHub returns up to 100 entries per list. Beyond that the build prints a warning and some days show fewer details.
 - `site/scripts/fetch-github.mjs` sends one query to the GitHub API and writes `site/src/app/content/github.json`, the only page content that does not come from `data/data.json`.
 - It runs at build time because the calendar needs a token, which must never reach visitors. The page also stays prerendered, with no third-party request.
-- The query asks for public repositories only.
+- The list of repositories asks for public ones only.
 - **Refresh:** on every push to `main` and once a day at 04:23 UTC, with the workflow's own token. GitHub runs the schedule only from the default branch, and pauses it in a public repository after 60 days without activity.
 - **Fallback:** with no token, or if the request or the checks on the answer fail, the build prints a warning and uses the committed `github.json`. "Updated" on the page shows how old the data is.
 - **By hand:** `GITHUB_TOKEN=$(gh auth token) npm run github` in `site/`. Self-check: `node scripts/fetch-github.check.mjs`.
@@ -696,15 +700,19 @@ Three author requests: clean PDFs, a new order on Home, and a GitHub section.
 | Check | Result |
 |---|---|
 | Build with a token, without one, with a wrong one and with a malformed one | All succeed. The last three keep the snapshot, and the token is not printed. |
-| Self-check of validation, calendar geometry and fallback | Pass |
+| Self-check of validation, privacy, day details, click positions, calendar geometry and fallback | Pass |
+| Contrast of paper to empty, empty to level 1, then each next step | Light: 1.17, 1.60, 1.61, 1.72, 1.79. Dark: 1.28, 1.85, 1.67, 1.63, 1.75. Also clear in Chrome's deuteranopia simulation. |
+| Clicks and taps on the first, middle and last day and past the end, 375 and 1280 px | The right day is shown and outlined; past the end nothing changes |
+| Five days compared with separate GitHub API queries | Identical, including a partly explained day and an empty one |
 | Section order at 320, 375, 768, 1024, 1280 and 1920 px | The same at every width |
 | Horizontal overflow at 320, 360, 375, 768, 1024, 1280 and 1920 px | None |
 | axe-core on Home, thesis and TRACE pages, 375 and 1280 px, light and dark | 0 violations |
 | Console errors, third-party requests, one h1, heading order | Clean |
 | Keyboard order at 375, 768 and 1280 px | Follows the visual order |
-| JavaScript off | The whole section is in the HTML |
-| Lighthouse on Home, mobile, three runs | 100 in performance, accessibility, best practices and SEO. Layout shift 0. Measured locally; the live site will score a little lower. |
+| Day buttons by keyboard | Work with a visible focus, which stays on the button at the first and last day |
+| JavaScript off | The whole section is in the HTML, with the last active day. The hint and the day buttons are hidden. |
+| Lighthouse on Home, mobile, one run of the final version | 98 in performance, 100 in accessibility, best practices and SEO. Layout shift 0. Measured locally; the live site will score a little lower. |
 | PDFs in the build | Byte-identical to the new source files |
-| Token or private repository names in the build | None |
+| Token or private repository names in the build | None. The per-day data adds about 2 KB (compressed) to the Home code. |
 
 Not checked: the workflow itself (nothing was pushed), Safari, Firefox, real devices and screen readers.

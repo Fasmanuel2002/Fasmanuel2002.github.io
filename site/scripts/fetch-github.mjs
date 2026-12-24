@@ -10,7 +10,9 @@ import { resolve } from 'node:path';
 
 const LEVELS = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'];
 
-// `privacy: PUBLIC` matters: the author's own token can also see private repositories.
+// `privacy: PUBLIC` matters: the author's own token can also see private repositories. The activity
+// lists have no such filter, so publicWork() drops private repositories by `isPrivate`.
+// shortcut: at most 100 entries per list and per repository, with a warning; add paging if it appears.
 const QUERY = `query ($login: String!) {
   user(login: $login) {
     contributionsCollection {
@@ -18,13 +20,22 @@ const QUERY = `query ($login: String!) {
         totalContributions
         weeks { contributionDays { date contributionCount contributionLevel } }
       }
+      commitContributionsByRepository(maxRepositories: 100) {
+        repository { ...repo }
+        contributions(first: 100) { pageInfo { hasNextPage } nodes { occurredAt commitCount } }
+      }
+      pullRequestContributions(first: 100) { pageInfo { hasNextPage } nodes { occurredAt pullRequest { repository { ...repo } } } }
+      issueContributions(first: 100) { pageInfo { hasNextPage } nodes { occurredAt issue { repository { ...repo } } } }
+      pullRequestReviewContributions(first: 100) { pageInfo { hasNextPage } nodes { occurredAt pullRequestReview { repository { ...repo } } } }
+      repositoryContributions(first: 100) { pageInfo { hasNextPage } nodes { occurredAt repository { ...repo } } }
     }
     repositories(privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false, first: 100, orderBy: { field: PUSHED_AT, direction: DESC }) {
       totalCount
       nodes { name description url pushedAt primaryLanguage { name } }
     }
   }
-}`;
+}
+fragment repo on Repository { nameWithOwner url isPrivate }`;
 
 function expect(condition, message) {
   if (!condition) throw new Error(message);
@@ -35,6 +46,70 @@ const formatInt = (n) => n.toLocaleString('en-US');
 const formatDate = (date, options) => new Date(date).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
 const shortDate = (date) => formatDate(date, { dateStyle: 'medium' });
 const longDate = (date) => formatDate(date, { dateStyle: 'long' });
+
+const plural = (n, noun) => `${formatInt(n)} ${noun}${n === 1 ? '' : 's'}`;
+
+/**
+ * What was done on each day, public repositories only: [{ count, more, work: [{ repo, what }] }].
+ * `repo` points into `repos`; `more` is the part of the count that has no public details.
+ */
+function publicWork(collection, days, login) {
+  const { commitContributionsByRepository: commits, ...lists } = collection;
+  const pages = [
+    ...commits.map(({ contributions }) => contributions),
+    lists.pullRequestContributions,
+    lists.issueContributions,
+    lists.pullRequestReviewContributions,
+    lists.repositoryContributions,
+  ];
+  if (pages.some((page) => page.pageInfo.hasNextPage)) {
+    console.warn('fetch-github: more than 100 entries in a list; some days will show fewer details.');
+  }
+
+  const entries = [
+    ...commits.flatMap(({ repository, contributions }) =>
+      contributions.nodes.map((node) => ({ ...node, repository, noun: 'commit', count: node.commitCount })),
+    ),
+    ...lists.pullRequestContributions.nodes.map((node) => ({ ...node, ...node.pullRequest, noun: 'pull request', count: 1 })),
+    ...lists.issueContributions.nodes.map((node) => ({ ...node, ...node.issue, noun: 'issue', count: 1 })),
+    ...lists.pullRequestReviewContributions.nodes.map((node) => ({ ...node, ...node.pullRequestReview, noun: 'code review', count: 1 })),
+    ...lists.repositoryContributions.nodes.map((node) => ({ ...node, noun: null, count: 1 })),
+  ].filter(({ repository }) => repository?.isPrivate === false); // never let a private name past this line
+
+  const repos = [];
+  const perDay = new Map(days.map((day) => [day.date, new Map()]));
+  for (const { occurredAt, repository, noun, count } of entries) {
+    const { nameWithOwner, url } = repository;
+    expect(url.startsWith('https://github.com/'), `unexpected repository URL "${url}"`);
+    expect(Number.isInteger(count), `no commit count on ${occurredAt}`);
+    let repo = repos.findIndex((known) => known.url === url);
+    if (repo < 0) {
+      const [owner, name] = nameWithOwner.split('/');
+      repo = repos.push({ name: owner === login ? name : nameWithOwner, url }) - 1;
+    }
+    const day = perDay.get(occurredAt.slice(0, 10));
+    if (!day) continue; // outside the calendar
+    if (!day.has(repo)) day.set(repo, new Map());
+    day.get(repo).set(noun, (day.get(repo).get(noun) ?? 0) + count);
+  }
+
+  const work = days.map(({ date, contributionCount: count }) => {
+    const done = [...perDay.get(date)];
+    const more = count - done.flatMap(([, nouns]) => [...nouns.values()]).reduce((sum, n) => sum + n, 0);
+    expect(more >= 0, `more public details than contributions on ${date}`);
+    return {
+      count,
+      ...(more && { more }),
+      ...(done.length && {
+        work: done.map(([repo, nouns]) => ({
+          repo,
+          what: [...nouns].map(([noun, n]) => (noun ? plural(n, noun) : 'created the repository')).join(', '),
+        })),
+      }),
+    };
+  });
+  return { repos, days: work };
+}
 
 /** Checks GitHub's answer and turns it into the text and shapes the page shows. */
 export function toSection(user, profileUrl, now) {
@@ -49,6 +124,10 @@ export function toSection(user, profileUrl, now) {
     expect(Number.isInteger(day.contributionCount), `no contribution count for ${day.date}`);
     expect(LEVELS.includes(day.contributionLevel), `unknown contribution level "${day.contributionLevel}"`);
   }
+  // The page finds a clicked day by its place, so the days must run from a Sunday without gaps.
+  const start = Date.parse(days[0].date);
+  expect(new Date(start).getUTCDay() === 0, 'the calendar does not start on a Sunday');
+  expect(days.every((day, i) => Date.parse(day.date) === start + i * 86_400_000), 'the calendar has gaps');
   expect(Number.isInteger(totalCount) && nodes.length > 0, 'no public repositories');
   for (const repo of nodes) {
     expect(repo.url.startsWith(`${profileUrl}/`), `unexpected repository URL "${repo.url}"`);
@@ -83,6 +162,7 @@ export function toSection(user, profileUrl, now) {
       )
       .join('');
   const half = (from, to) => ({
+    firstWeek: from,
     weeks: to - from,
     months: months
       .filter(({ column }) => column >= from && column < to)
@@ -99,12 +179,15 @@ export function toSection(user, profileUrl, now) {
     calendar: {
       alt:
         `Contribution calendar: ${formatInt(total)} contributions from ${longDate(days[0].date)} to ` +
-        `${longDate(days.at(-1).date)}. The busiest month was ${busiestMonth}, with ${formatInt(busiestCount)}.`,
+        `${longDate(days.at(-1).date)}. The busiest month was ${busiestMonth}, with ${formatInt(busiestCount)}. ` +
+        'Single days are described below the calendar.',
       busiest: `Busiest month: ${busiestMonth}, ${formatInt(busiestCount)} contributions`,
       weeks: weeks.length,
       halfWeeks: Math.max(cut, weeks.length - cut),
       halves: [half(0, cut), half(cut, weeks.length)],
     },
+    firstDay: days[0].date,
+    ...publicWork(user.contributionsCollection, days, login),
     repositories: nodes
       .filter((repo) => repo.name !== login) // the profile README
       .slice(0, 6)
@@ -135,10 +218,7 @@ if (import.meta.main) {
     const { data: result, errors } = await response.json();
     expect(!errors && result?.user, `GitHub answered with an error: ${errors?.[0]?.message}`);
     const section = toSection(result.user, profileUrl, new Date());
-    writeFileSync(
-      resolve(import.meta.dirname, '../src/app/content/github.json'),
-      `${JSON.stringify(section, null, 2)}\n`,
-    );
+    writeFileSync(resolve(import.meta.dirname, '../src/app/content/github.json'), `${JSON.stringify(section)}\n`);
     console.log(`fetch-github: wrote src/app/content/github.json (${section.contributions} contributions)`);
   } catch (error) {
     // An invalid-header error quotes the header, so take the token out of the message.

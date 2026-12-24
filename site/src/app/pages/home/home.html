@@ -80,6 +80,7 @@
     I made {{ github.contributions }} contributions on GitHub in the last year, and I have
     {{ github.publicRepositories }} public repositories, not counting forks.
   </p>
+  <p class="sub needs-js">Select a day to see what I worked on.</p>
   <div
     class="calendar"
     role="img"
@@ -92,9 +93,16 @@
         @for (month of half.months; track month.label) {
           <span [style.grid-column-start]="month.column">{{ month.label }}</span>
         }
-        <svg [attr.viewBox]="'0 0 ' + half.weeks * 12 + ' 82'">
+        <!-- The Previous day and Next day buttons do the same without a pointer. -->
+        <svg [attr.viewBox]="'0 0 ' + half.weeks * 12 + ' 82'" (click)="selectAt($event, half)">
           @for (squares of half.levels; track $index) {
             <path [attr.d]="squares" />
+          }
+          @if (column() >= half.firstWeek && column() < half.firstWeek + half.weeks) {
+            @let x = (column() - half.firstWeek) * 12 - 1;
+            @let y = (selected() % 7) * 12 - 1;
+            <rect class="calendar__halo" [attr.x]="x" [attr.y]="y" width="12" height="12" />
+            <rect [attr.x]="x" [attr.y]="y" width="12" height="12" />
           }
         </svg>
       </div>
@@ -111,6 +119,31 @@
         More
       </span>
     </p>
+  </div>
+  <div class="day">
+    <!-- aria-disabled, not disabled: the button keeps the focus when it reaches the first or last day. -->
+    <div class="day__steps needs-js">
+      <button type="button" [attr.aria-disabled]="selected() === 0" (click)="step(-1)">Previous day</button>
+      <button type="button" [attr.aria-disabled]="selected() === github.days.length - 1" (click)="step(1)">
+        Next day
+      </button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="day__date">
+        <time [attr.datetime]="date()">{{ dateDisplay() }}</time
+        >: {{ day().count || 'no' }} {{ day().count === 1 ? 'contribution' : 'contributions' }}
+      </p>
+      @if (day().work; as work) {
+        <ul>
+          @for (item of work; track item.repo) {
+            <li><a [href]="github.repos[item.repo].url">{{ github.repos[item.repo].name }}</a>: {{ item.what }}</li>
+          }
+        </ul>
+      }
+      @if (day().more; as more) {
+        <p class="sub">{{ day().work ? more + ' more with no' : 'No' }} public details (usually private work).</p>
+      }
+    </div>
   </div>
   <ul class="repos">
     @for (repo of github.repositories; track repo.url) {
