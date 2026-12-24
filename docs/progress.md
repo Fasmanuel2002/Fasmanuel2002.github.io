@@ -23,7 +23,7 @@ Last updated: 2026-12-24. Update this file at the end of each work session.
 - [x] Checks in Chrome: accessibility, layout from 320 to 1920 px, links between pages, keyboard. Lighthouse 95 or more on mobile, 100 on desktop
 - [x] Merged into `main`; all 10 live pages checked
 - [x] 2026-12-24: clean thesis and TRACE PDFs at the same URLs, with the page counts, the Table 2 page and the 99.20% figure corrected
-- [x] 2026-12-24: Home on phones reads About, Experience and education, Projects, GitHub. Wider screens keep Projects first
+- [x] 2026-12-24: Home reads About, Experience and education, Projects, GitHub on every screen size (author request)
 - [x] 2026-12-24: GitHub section on Home (contribution calendar and latest repositories), read from the GitHub API at build time and refreshed daily by the workflow
 
 ## Next

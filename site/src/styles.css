@@ -781,20 +781,6 @@ main > * > .back {
   max-width: 38rem;
 }
 
-/* The page is written in the order phones show it. Wider screens put Projects right after the opening. */
-@media (min-width: 48rem) {
-  main > app-home {
-    display: flex;
-    flex-direction: column;
-    reading-flow: flex-visual; /* Tab follows the visual order where supported */
-  }
-
-  .intro,
-  .home-projects {
-    order: -1;
-  }
-}
-
 /* About: the text beside the short CV. */
 @media (min-width: 64rem) {
   .home-background {

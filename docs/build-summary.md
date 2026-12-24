@@ -677,11 +677,11 @@ Not checked: real devices, Safari, Firefox and screen readers. On Android the sc
 
 ## Update 2026-12-24
 
-Three author requests: clean PDFs, a new order on phones, and a GitHub section.
+Three author requests: clean PDFs, a new order on Home, and a GitHub section.
 
 **PDFs.** The clean thesis (41 pages) and TRACE report (37 pages) replace the first versions at the same URLs. The thesis table caption now says page 22, and the RetailRocket figure is 99.20%.
 
-**Home order.** Phones show the opening, About, Experience and education, Projects, GitHub. From 48rem the order is as before, with GitHub last. The HTML follows the phone order. CSS `order` moves Projects up on wider screens, and `reading-flow` makes the Tab key follow. Browsers without `reading-flow` keep the phone order for the Tab key on wide screens.
+**Home order.** Every width shows the opening, About, Experience and education, Projects, GitHub. About sits beside Experience and education from 64rem. The HTML has the same order, so the Tab key and screen readers follow it. A first version kept Projects first from 48rem; the author changed that the same day.
 
 **GitHub section.** One sentence, the contribution calendar, the six most recently updated public repositories (forks and the profile README left out), and a link to the profile.
 - `site/scripts/fetch-github.mjs` sends one query to the GitHub API and writes `site/src/app/content/github.json`, the only page content that does not come from `data/data.json`.
@@ -697,11 +697,11 @@ Three author requests: clean PDFs, a new order on phones, and a GitHub section.
 |---|---|
 | Build with a token, without one, with a wrong one and with a malformed one | All succeed. The last three keep the snapshot, and the token is not printed. |
 | Self-check of validation, calendar geometry and fallback | Pass |
-| Section order at 320–375 px and at 768–1920 px | As described above |
+| Section order at 320, 375, 768, 1024, 1280 and 1920 px | The same at every width |
 | Horizontal overflow at 320, 360, 375, 768, 1024, 1280 and 1920 px | None |
 | axe-core on Home, thesis and TRACE pages, 375 and 1280 px, light and dark | 0 violations |
 | Console errors, third-party requests, one h1, heading order | Clean |
-| Keyboard order at 375 and 1280 px | Follows the visual order |
+| Keyboard order at 375, 768 and 1280 px | Follows the visual order |
 | JavaScript off | The whole section is in the HTML |
 | Lighthouse on Home, mobile, three runs | 100 in performance, accessibility, best practices and SEO. Layout shift 0. Measured locally; the live site will score a little lower. |
 | PDFs in the build | Byte-identical to the new source files |
